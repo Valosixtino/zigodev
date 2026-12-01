@@ -72,6 +72,17 @@ function setModalImage(project) {
 }
 
 const PROJECTS = [
+  {
+    id: 44,
+    title: 'Repipi — Tienda Online de Indumentaria Infantil',
+    client: 'Repipi',
+    category: 'ecommerce',
+    description: 'Tienda online de indumentaria para bebés y peques, con una identidad visual colorida, catálogo por categorías y experiencia de compra integrada.',
+    image: 'img/portfolio/repipi.jpg',
+    url: 'https://repipi.com.ar',
+    technologies: ['Tiendanube', 'E-commerce', 'Diseño personalizado'],
+    year: '2026',
+  },
   // ── NUEVOS PROYECTOS ───────────────────────────────────
   {
     id: 43,
