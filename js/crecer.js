@@ -1,11 +1,12 @@
 import { general, niches as campaignNiches } from './crecer-preguntas.js';
-import { verticals } from './verticales-preguntas.js';
+import { verticals } from './verticales-preguntas.js?v=contacto-2';
 import { debugDefaults } from './crecer-debug.js';
-import { createLeadTracker } from './lead-tracking.js';
+import { createLeadTracker } from './lead-tracking.js?v=contacto-2';
 
 const params = new URLSearchParams(location.search);
 const DEBUG = ['localhost', '127.0.0.1'].includes(location.hostname) && params.get('debug') === '1';
 const vertical = document.body.dataset.vertical;
+const contactFirst = document.body.hasAttribute('data-contact-first');
 const niches = vertical ? verticals : campaignNiches;
 const pinnedNiche = vertical || (Object.hasOwn(niches, params.get('n')) ? params.get('n') : '');
 const storageKey = vertical
@@ -69,7 +70,7 @@ function loadDraft() {
   return {
     pinnedNiche,
     niche: pinnedNiche,
-    stage: pinnedNiche ? 'question' : 'niche',
+    stage: contactFirst ? 'business' : pinnedNiche ? 'question' : 'niche',
     index: 0,
     answers: [],
     contact: DEBUG ? { ...debugDefaults } : {},
@@ -80,7 +81,9 @@ function loadDraft() {
 
 const state = loadDraft();
 const trackProgress = vertical
-  ? createLeadTracker(DEBUG ? '' : document.body.dataset.trackingEndpoint, vertical, state, storageKey)
+  ? createLeadTracker(DEBUG ? '' : document.body.dataset.trackingEndpoint, vertical, state, storageKey, {
+      contactFirst, questionCount: niches[vertical].questions.length
+    })
   : () => {};
 const container = document.querySelector('#questionnaire');
 const card = document.querySelector('#filtro');
@@ -88,12 +91,16 @@ const progress = document.querySelector('#form-progress');
 const fitList = document.querySelector('#fit-list');
 const heroText = document.querySelectorAll('[data-niche]');
 
-function saveDraft(immediate = false) {
+function persistDraft() {
   try {
     sessionStorage.setItem(storageKey, JSON.stringify(state));
   } catch {
     // Las respuestas siguen disponibles en memoria.
   }
+}
+
+function saveDraft(immediate = false) {
+  persistDraft();
   trackProgress(immediate);
 }
 
@@ -121,7 +128,7 @@ function action(text, className, handler, arrow) {
 }
 
 function screen(label, title, accent) {
-  const heading = element('h3', { class: 'question-title', id: 'current-question', tabindex: '-1' }, title);
+  const heading = element(contactFirst ? 'h2' : 'h3', { class: 'question-title', id: 'current-question', tabindex: '-1' }, title);
   if (accent) heading.append(' ', element('span', {}, accent));
   return element('div', { class: 'form-step' }, element('p', { class: 'step-label' }, label), heading);
 }
@@ -173,7 +180,11 @@ function saveAnswer(value, custom = false) {
   state.answers[index] = { value, custom };
   state.openedWhatsApp = false;
   if (index + 1 === questions.length) {
-    openStage('contact');
+    if (contactFirst && !state.registrationTracked) {
+      track('track', 'CompleteRegistration', trackingParams());
+      state.registrationTracked = true;
+    }
+    openStage(contactFirst ? 'review' : 'contact');
   } else {
     openStage('question', index + 1);
   }
@@ -195,14 +206,16 @@ function textAnswer(question, saved, custom) {
   }
   input.value = saved?.custom === custom ? saved.value : '';
   if (custom && input.value === 'Otro') input.value = '';
+  if (contactFirst) input.required = true;
   const error = element('p', { class: 'error', id: 'answer-error', role: 'alert' });
   const button = element('button', { type: 'submit', class: 'primary-action' }, 'Seguir', icon('arrow-right'));
   const form = element('form', { class: 'text-answer' }, input, error, button);
+  if (contactFirst) form.noValidate = true;
   form.addEventListener('submit', event => {
     event.preventDefault();
     const value = input.value.trim();
-    if (!custom && value.length < 2) {
-      error.textContent = 'Contanos en dos o tres palabras.';
+    if ((contactFirst || !custom) && value.length < 2) {
+      error.textContent = custom ? 'Contanos qué otro proceso querés resolver.' : 'Contanos en dos o tres palabras.';
       input.setAttribute('aria-invalid', 'true');
       input.focus();
       return;
@@ -217,7 +230,8 @@ function questionScreen() {
   const questions = niches[state.niche].questions;
   const question = questions[index];
   const saved = state.answers[index];
-  const view = screen(`Pregunta ${index + 1} de ${questions.length}`, question.title);
+  const position = `Pregunta ${index + 1} de ${questions.length}`;
+  const view = screen(contactFirst ? `Paso ${index + 2} de ${questions.length + 1} · ${position}` : position, question.title);
   if (question.help) view.append(element('p', { class: 'form-note' }, question.help));
 
   if (question.options) {
@@ -246,23 +260,78 @@ function questionScreen() {
     view.append(textAnswer(question, saved, false));
   }
 
-  if (index > 0 || !pinnedNiche) {
+  if (index > 0 || !pinnedNiche || contactFirst) {
     view.append(action('Atrás', 'back-action', () => {
       if (index > 0) openStage('question', index - 1);
-      else openStage('niche');
+      else openStage(contactFirst ? 'business' : 'niche');
     }, 'arrow-left'));
   }
   return view;
 }
 
+function contactError(field, rawValue) {
+  const value = (rawValue || '').trim();
+  switch (field.name) {
+    case 'negocio':
+      return value.length < 2 ? 'Escribí el nombre de tu negocio.' : '';
+    case 'nombre':
+      return value.length < 2 ? 'Escribí tu nombre.' : '';
+    case 'whatsapp': {
+      const digits = value.replace(/\D/g, '');
+      if (!/^\d{8,15}$/.test(digits) || (contactFirst && !/^\+?[\d\s().-]+$/.test(value))) {
+        return 'Ingresá un WhatsApp con código de área, por ejemplo 11 1234 5678.';
+      }
+      return '';
+    }
+  }
+  return '';
+}
+
+// Los borradores anteriores pedían el contacto al final y usaban otros presupuestos.
+function resumeContactFirst() {
+  state.contact ||= {};
+  state.answers = Array.isArray(state.answers) ? state.answers : [];
+  const questions = niches[vertical].questions;
+  const pending = questions.findIndex((question, index) => {
+    const answer = state.answers[index];
+    if (!answer?.value?.trim()) return true;
+    if (question.customOption && answer.custom) return answer.value.trim().length < 2 || answer.value === 'Otro';
+    return question.options ? !question.options.includes(answer.value) : answer.value.trim().length < 2;
+  });
+  const last = questions.length - 1;
+  state.index = Math.min(Math.max(Number.isInteger(state.index) ? state.index : 0, 0), pending < 0 ? last : pending);
+  const validContact = fields.every(field => !contactError(field, state.contact[field.name]));
+  if (validContact && state.stage === 'review' && state.openedWhatsApp &&
+      questions.every((_, index) => state.answers[index]?.value?.trim())) {
+    state.contactConfirmed = true;
+    state.registrationTracked = true;
+    return;
+  }
+  if (pending >= 0 && state.answers[pending]) state.answers[pending] = null;
+  if (!validContact || (!state.contactConfirmed && state.stage !== 'review')) {
+    state.contactConfirmed = false;
+    state.stage = 'business';
+    return;
+  }
+  state.contactConfirmed = true;
+  if (state.stage === 'contact' || (state.stage === 'review' && pending >= 0)) {
+    state.stage = pending < 0 ? 'review' : 'question';
+    state.index = pending < 0 ? last : pending;
+  }
+}
+
 function contactScreen() {
-  const view = screen('Casi listo', 'Dejanos tus datos', 'y seguimos por WhatsApp');
+  const business = state.stage === 'business';
+  const view = business ? screen('Paso 1 de 7 · Contacto', '¿Cómo contactamos a tu negocio?')
+    : screen('Casi listo', 'Dejanos tus datos', 'y seguimos por WhatsApp');
+  if (business) view.append(element('p', { class: 'form-note' },
+    'Los tres campos de contacto son obligatorios. Después siguen seis preguntas sobre tu proyecto.'));
   const form = element('form', { novalidate: '' });
   const grid = element('div', { class: 'contact-fields' });
   const controls = fields.map(field => {
     const id = `contact-${field.name}`;
     const label = element('label', { for: id }, field.label);
-    if (field.optional) label.append(' ', element('small', {}, '(opcional)'));
+    if (field.optional && !business) label.append(' ', element('small', {}, '(opcional)'));
     const input = element('input', {
       id,
       name: field.name,
@@ -271,55 +340,83 @@ function contactScreen() {
       maxlength: String(field.max),
       'aria-describedby': field.help ? `${id}-help ${id}-error` : `${id}-error`
     });
-    if (!field.optional) input.required = true;
+    input.required = !field.optional;
     if (field.placeholder) input.placeholder = field.placeholder;
-    input.value = state.contact[field.name] || '';
+    input.value = state.contactDraft?.[field.name] ?? state.contact[field.name] ?? '';
     input.addEventListener('input', () => {
-      state.contact[field.name] = input.value;
-      state.openedWhatsApp = false;
-      saveDraft();
+      if (contactFirst) {
+        // Al editar guardamos un borrador local. Solo enviamos datos confirmados a la planilla.
+        state.contactDraft ||= {};
+        state.contactDraft[field.name] = input.value;
+        persistDraft();
+      } else {
+        state.contact[field.name] = input.value;
+        state.openedWhatsApp = false;
+        saveDraft();
+      }
     });
     const row = element('div', { class: 'contact-field' }, label, input);
     if (field.help) row.append(element('p', { class: 'field-help', id: `${id}-help` }, field.help));
-    const error = element('p', { class: 'error', id: `${id}-error` });
+    const error = element('p', { class: 'error', id: `${id}-error`, 'aria-live': 'polite' });
     row.append(error);
-    grid.append(row);
-    return { input, error };
+    if (business && field.optional) {
+      const details = element('details', { class: 'optional-contact' },
+        element('summary', {}, 'Agregar web o Instagram (opcional)'), row);
+      details.open = Boolean(input.value);
+      grid.append(details);
+    } else {
+      grid.append(row);
+    }
+    return { field, input, error };
   });
 
-  form.append(
-    grid,
-    element('button', { type: 'submit', class: 'primary-action' }, 'Seguir', icon('arrow-right')),
-    element('p', { class: 'form-note' }, 'Usamos estos datos solo para responderte por esta consulta.')
-  );
+  const cta = business ? 'Guardar y empezar' : 'Seguir';
+  const note = business
+    ? 'Al continuar, guardamos tu contacto para que Nico pueda escribirte por esta consulta.'
+    : 'Usamos estos datos solo para responderte por esta consulta.';
+  const submit = element('button', { type: 'submit', class: 'primary-action' }, cta);
+  const notice = element('p', { class: 'form-note' }, note);
+  if (business) form.append(grid, notice, submit);
+  else {
+    submit.append(icon('arrow-right'));
+    form.append(grid, submit, notice);
+  }
   form.addEventListener('submit', event => {
     event.preventDefault();
-    const values = Object.fromEntries(
-      controls.map(({ input }) => [input.name, input.value.trim().replace(/\s+/g, ' ')])
-    );
-    const errors = {
-      nombre: values.nombre.length < 2 && 'Poné tu nombre.',
-      negocio: values.negocio.length < 2 && 'Poné el nombre del negocio.',
-      whatsapp: !/^\d{8,15}$/.test(values.whatsapp.replace(/\D/g, '')) && 'Revisá el número: código de área + número.'
-    };
-    for (const { input, error } of controls) {
-      const message = errors[input.name];
-      error.textContent = message || '';
-      if (message) input.setAttribute('aria-invalid', 'true');
-      else input.removeAttribute('aria-invalid');
+    const values = {};
+    let firstInvalid;
+    for (const { field, input, error } of controls) {
+      const value = input.value.trim().replace(/\s+/g, ' ');
+      const message = contactError(field, value);
+      values[field.name] = value;
+      error.textContent = message;
+      if (message) {
+        input.setAttribute('aria-invalid', 'true');
+        firstInvalid ||= input;
+      } else {
+        input.removeAttribute('aria-invalid');
+      }
     }
-    const invalid = form.querySelector('[aria-invalid="true"]');
-    if (invalid) {
-      invalid.focus();
+    if (firstInvalid) {
+      firstInvalid.focus();
       return;
     }
-    if (JSON.stringify(values) !== JSON.stringify(state.contact)) state.openedWhatsApp = false;
-    state.contact = values;
-    track('track', 'CompleteRegistration', trackingParams());
-    openStage('review');
+    for (const [name, value] of Object.entries(values)) {
+      if (state.contact[name] !== value) state.openedWhatsApp = false;
+      state.contact[name] = value;
+      if (state.contactDraft) delete state.contactDraft[name];
+    }
+    if (business) {
+      state.contactConfirmed = true;
+      openStage('question');
+    } else {
+      track('track', 'CompleteRegistration', trackingParams());
+      openStage('review');
+    }
   });
 
-  view.append(form, action('Atrás', 'back-action', () => openStage('question'), 'arrow-left'));
+  view.append(form);
+  if (!business) view.append(action('Atrás', 'back-action', () => openStage('question'), 'arrow-left'));
   return view;
 }
 
@@ -344,9 +441,11 @@ function whatsappMessage() {
 }
 
 function reviewScreen() {
-  const view = screen('Último paso', 'Mandanos', 'el mensaje');
+  const view = contactFirst ? screen('Último paso', 'Tu consulta está lista')
+    : screen('Último paso', 'Mandanos', 'el mensaje');
   const text = whatsappMessage();
-  const label = element('span', {}, state.openedWhatsApp ? 'Abrir WhatsApp de nuevo' : 'Enviar por WhatsApp');
+  const cta = contactFirst ? 'Abrir WhatsApp para enviar' : 'Enviar por WhatsApp';
+  const label = element('span', {}, state.openedWhatsApp ? 'Abrir WhatsApp de nuevo' : cta);
   const status = element('p', { class: 'whatsapp-status', role: 'status' });
   if (state.openedWhatsApp) status.textContent = 'Si ya mandaste el mensaje, te respondemos por ahí.';
   const link = element('a', {
@@ -355,30 +454,36 @@ function reviewScreen() {
     target: '_blank',
     rel: 'noopener noreferrer'
   }, icon('whatsapp'), label);
-  link.addEventListener('click', () => {
+  function recordClick() {
     if (!state.openedWhatsApp) track('track', 'Lead', trackingParams(), { eventID: state.reference });
     state.openedWhatsApp = true;
     saveDraft(true);
     label.textContent = 'Abrir WhatsApp de nuevo';
     status.textContent = 'Si ya mandaste el mensaje, te respondemos por ahí.';
-  });
+  }
+  link.addEventListener('click', recordClick);
+  const fallback = element('a', {
+    href: contactFirst ? link.href : `https://wa.me/${whatsapp}`
+  }, '+54 9 11 7825-8076');
+  if (contactFirst) fallback.addEventListener('click', recordClick);
   view.append(
     element('p', { class: 'form-note' }, 'Abrí WhatsApp con tus respuestas ya escritas y enviá el mensaje.'),
     link,
     status,
     element('div', { class: 'review-header' },
       element('span', { class: 'step-label' }, 'Esto es lo que se manda'),
-      action('Corregir', 'text-action', () => openStage('question', 0))
+      action('Corregir', 'text-action', () => openStage(contactFirst ? 'business' : 'question', 0))
     ),
     element('p', { class: 'message-preview' }, text),
     element('p', { class: 'form-note' }, '¿No se abrió WhatsApp? Escribinos al ',
-      element('a', { href: `https://wa.me/${whatsapp}` }, '+54 9 11 7825-8076'),
+      fallback,
       ` y pasanos la referencia ${state.reference}.`)
   );
   return view;
 }
 
 const screens = {
+  business: contactScreen,
   niche: nicheScreen,
   question: questionScreen,
   contact: contactScreen,
@@ -389,7 +494,8 @@ let displayedNiche;
 function render(focus = false) {
   container.replaceChildren(screens[state.stage]());
   const total = niches[state.niche]?.questions.length ?? 6;
-  const completed = { niche: 0, question: state.index, contact: total, review: total + 1 };
+  const start = contactFirst ? 1 : 0;
+  const completed = { business: 0, niche: 0, question: start + state.index, contact: total, review: total + 1 };
   progress.max = total + 1;
   progress.value = completed[state.stage];
 
@@ -401,9 +507,9 @@ function render(focus = false) {
     displayedNiche = state.niche;
   }
 
-  saveDraft(true);
+  if (focus || !contactFirst) saveDraft(true);
   if (focus) {
-    const heading = container.querySelector('h3');
+    const heading = container.querySelector('#current-question');
     heading.focus({ preventScroll: true });
     const rect = heading.getBoundingClientRect();
     const headerHeight = document.querySelector('.campaign-header').offsetHeight;
@@ -436,4 +542,7 @@ if ('IntersectionObserver' in window) {
   document.querySelectorAll('[data-reveal]').forEach(node => observer.observe(node));
 }
 
+const retryContact = contactFirst && state.contactConfirmed && !state.openedWhatsApp;
+if (contactFirst) resumeContactFirst();
 render();
+if (retryContact) trackProgress(true);
