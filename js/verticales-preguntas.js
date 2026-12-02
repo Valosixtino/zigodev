@@ -11,6 +11,13 @@ const presupuesto = options => ({
   options: [...options, 'Todavía no lo sé']
 });
 
+const presupuestoProyecto = {
+  label: 'Inversión estimada',
+  title: '¿Qué presupuesto tenés en mente para este proyecto?',
+  help: 'Un estimado alcanza para orientarte.',
+  options: ['Menos de USD 1.000', 'De 1.000 a 1.500 USD', 'Más de USD 2.000', 'Aún no lo sé']
+};
+
 export const verticals = {
   inmobiliarias: {
     name: 'Inmobiliarias',
@@ -41,7 +48,7 @@ export const verticals = {
         title: '¿Cómo llegan hoy las consultas?',
         options: ['Portales inmobiliarios', 'Redes y WhatsApp', 'Mi sitio web', 'Referidos', 'Todavía recibo pocas']
       },
-      presupuesto(['Hasta USD 1.000', 'Entre USD 1.000 y 3.000', 'Más de USD 3.000'])
+      presupuestoProyecto
     ]
   },
   comercios: {
@@ -107,7 +114,7 @@ export const verticals = {
         title: '¿Cuándo te gustaría empezar?',
         options: ['Lo antes posible', 'En 1 a 3 meses', 'Estoy explorando opciones']
       },
-      presupuesto(['Hasta USD 2.000', 'Entre USD 2.000 y 5.000', 'Más de USD 5.000'])
+      presupuestoProyecto
     ]
   },
   webs: {
