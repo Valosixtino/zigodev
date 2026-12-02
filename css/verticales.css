@@ -85,3 +85,57 @@
     margin-bottom: 13px;
   }
 }
+
+[data-contact-first] .hero-layout {
+  grid-template-areas: 'copy form' 'fit form';
+  grid-template-rows: auto 1fr;
+  align-items: start;
+}
+
+[data-contact-first] .form-body {
+  padding: clamp(16px, 3vw, 28px);
+}
+
+[data-contact-first] .step-label,
+[data-contact-first] .contact-field label {
+  font-size: .875rem;
+}
+
+[data-contact-first] .field-help,
+[data-contact-first] .form-note {
+  line-height: 1.4;
+}
+
+.optional-contact summary {
+  width: fit-content;
+  padding-block: 8px;
+  color: var(--accent);
+  font-size: .9rem;
+  cursor: pointer;
+}
+
+@media (max-width: 800px) {
+  [data-contact-first] .hero-layout {
+    grid-template-areas: 'copy' 'form' 'fit';
+    grid-template-rows: auto;
+    gap: 20px;
+    padding-block: 20px 36px;
+  }
+
+  [data-contact-first] .hero-copy h1 {
+    max-width: 23ch;
+    font-size: clamp(1.55rem, 5.8vw, 2.2rem);
+    line-height: 1.05;
+  }
+
+  [data-contact-first] .hero-description {
+    max-width: 47ch;
+    margin-top: 8px;
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+
+  [data-contact-first] .contact-fields {
+    gap: 8px;
+  }
+}
