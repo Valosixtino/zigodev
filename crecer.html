@@ -1,183 +1,1070 @@
 <!doctype html>
 <html lang="es-AR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Publicidad en redes para negocios de servicios | ZigoDev</title>
-  <meta name="description" content="Campañas de Instagram y Facebook para que más clientes te consulten por WhatsApp. Completá seis preguntas y hablemos de tu negocio.">
-  <meta name="theme-color" content="#0a0a12">
-  <link rel="canonical" href="https://zigodev.com.ar/crecer.html">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://zigodev.com.ar/crecer.html">
-  <meta property="og:title" content="Publicidad en redes | ZigoDev">
-  <meta property="og:description" content="Campañas en Instagram y Facebook que generan consultas por WhatsApp.">
-  <meta property="og:image" content="https://zigodev.com.ar/favposta.png">
-  <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-  <link rel="stylesheet" href="css/crecer.css">
-  <script type="module" src="js/crecer.js"></script>
-  <!-- Meta Pixel -->
-  <script>
-    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
-    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
-    document,'script','https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', '935545036192507');
-    fbq('track', 'PageView');
-  </script>
-  <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=935545036192507&ev=PageView&noscript=1"></noscript>
-  <!-- Fin Meta Pixel -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sistemas, webs y tiendas a medida | ZigoDev</title>
+
+<script>
+  /* ═══════════ CONFIGURACIÓN: revisá esto antes de subir ═══════════ */
+  window.ZD_CONFIG = {
+    // Apps Script que hoy recibe los leads de sistemas.html e inmobiliarias.html (planilla de Nico).
+    backendUrl: 'https://script.google.com/macros/s/AKfycbylx7u_yHbBonfUc3KzUafjOzhQXhK9OZ1K_AOW5KSOpwGwU0xJ53PKPd45jCqZpb96/exec',
+    whatsapp: '5491178258076',
+    whatsappVisible: '+54 9 11 7825-8076',
+    pixelId: '935545036192507'
+  };
+</script>
+
+<meta name="description" content="Sistemas a medida, portales inmobiliarios, webs para empresas y tiendas online. Respondé 6 preguntas y Nico te responde por WhatsApp.">
+<meta name="theme-color" content="#6200EA">
+<link rel="canonical" href="https://zigodev.com.ar/crecer.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zigodev.com.ar/crecer.html">
+<meta property="og:title" content="Sistemas, webs y tiendas a medida | ZigoDev">
+<meta property="og:description" content="Respondé 6 preguntas y Nico te responde por WhatsApp.">
+<meta property="og:image" content="https://zigodev.com.ar/favposta.png">
+<link rel="icon" type="image/svg+xml" href="https://zigodev.com.ar/img/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+  :root {
+    --violeta: #6200EA;
+    --violeta-2: #7C29F0;
+    --violeta-osc: #3D0094;
+    --lavanda: #C699FF;
+    --velo: #F4EEFF;
+    --velo-2: #E6D9FF;
+    --blanco: #FFFFFF;
+    --tinta: #160B2E;
+    --gris: #5E5670;
+    --error: #B3261E;
+    --barra: 64px;
+    --display: 'Syne', 'Arial Black', Arial, sans-serif;
+    --body: 'Inter', Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--blanco); color: var(--tinta);
+    font-family: var(--body); font-size: 17px; line-height: 1.5; overflow-x: hidden;
+  }
+  button, input { font: inherit; color: inherit; }
+  a { color: inherit; }
+  .saltar {
+    position: absolute; left: 8px; top: -80px; z-index: 60; padding: 10px 14px;
+    background: var(--blanco); color: var(--violeta); font-weight: 700; text-decoration: none;
+  }
+  .saltar:focus { top: 8px; }
+
+  /* ── Acentos ── */
+  .hero-h1 em, .sec-h2 em, .cierre-h2 em, .titulo-chico em, .tarjeta-tit em { font-style: normal; }
+  .sec-h2 em, .titulo-chico em, .tarjeta-tit em { color: var(--violeta); }
+  .hero-h1 em, .cierre-h2 em { color: var(--lavanda); }
+
+  /* ── Barra de arriba ── */
+  .barra-top {
+    position: sticky; top: 0; z-index: 40; display: flex; align-items: center; gap: 18px;
+    height: var(--barra); padding: 0 16px; background: rgba(255, 255, 255, .94); color: var(--tinta);
+    border-bottom: 1px solid var(--velo-2); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  }
+  .marca { display: flex; align-items: center; gap: 10px; text-decoration: none; white-space: nowrap; line-height: 1; }
+  .marca img { display: block; width: 34px; height: 34px; }
+  .marca b { font-family: var(--display); font-weight: 800; font-size: 20px; letter-spacing: -.01em; }
+  .marca small { display: block; margin-top: 3px; font-size: 10.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--violeta); }
+  .nav { display: none; gap: 26px; margin-left: auto; }
+  .nav a { text-decoration: none; font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--gris); }
+  .nav a:hover { color: var(--violeta); }
+  .btn-top {
+    margin-left: auto; padding: 11px 18px; border-radius: 999px; background: var(--violeta); color: var(--blanco);
+    text-decoration: none; font-weight: 700; font-size: 14px; letter-spacing: .04em; line-height: 1;
+  }
+  .btn-top:hover { background: var(--violeta-osc); }
+  .btn-top:focus-visible, .nav a:focus-visible, .marca:focus-visible { outline: 2px solid var(--violeta); outline-offset: 3px; }
+  @media (min-width: 920px) { .nav { display: flex; } .btn-top { margin-left: 10px; } }
+
+  /* ── Hero ── */
+  .hero {
+    position: relative; overflow: hidden; color: var(--blanco);
+    background: linear-gradient(135deg, var(--violeta-2) 0%, var(--violeta) 55%, #4B00B8 100%);
+  }
+  .semitono { position: absolute; inset: 0; pointer-events: none; }
+  .semitono i {
+    position: absolute; inset: 0; background-size: 12px 12px;
+    background-image: radial-gradient(circle, rgba(255, 255, 255, .2) var(--r), transparent calc(var(--r) + .7px));
+  }
+  .semitono i:nth-child(1) { --r: 1.1px; -webkit-mask-image: linear-gradient(118deg, transparent 32%, #000 70%); mask-image: linear-gradient(118deg, transparent 32%, #000 70%); }
+  .semitono i:nth-child(2) { --r: 2.1px; -webkit-mask-image: linear-gradient(118deg, transparent 56%, #000 88%); mask-image: linear-gradient(118deg, transparent 56%, #000 88%); }
+  .semitono i:nth-child(3) { --r: 3.2px; -webkit-mask-image: radial-gradient(circle at 100% 100%, #000 0 20%, transparent 46%); mask-image: radial-gradient(circle at 100% 100%, #000 0 20%, transparent 46%); }
+  .hero-in {
+    position: relative; z-index: 2; display: grid; gap: 40px;
+    max-width: 1180px; margin: 0 auto; padding: 34px 16px 64px;
+  }
+  @media (min-width: 980px) {
+    .hero-in {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); grid-template-rows: auto 1fr;
+      grid-template-areas: "copia tarjeta" "vos tarjeta"; column-gap: 64px; row-gap: 0;
+      padding: 64px 32px 96px; align-items: start;
+    }
+    .hero-copy { grid-area: copia; }
+    .tarjeta-wrap { grid-area: tarjeta; }
+    .para-vos { grid-area: vos; margin-top: 30px !important; }
+  }
+  .hero-label { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; opacity: .85; }
+  .hero-h1 {
+    margin: 14px 0 0; font-family: var(--display); font-weight: 800; line-height: 1.02; letter-spacing: -.025em;
+    font-size: clamp(33px, 8.4vw, 56px); overflow-wrap: break-word;
+  }
+  .hero-sub { margin: 20px 0 0; max-width: 36ch; font-size: 20px; font-weight: 300; line-height: 1.4; }
+  .hero-micro { margin: 22px 0 0; font-size: 12.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; opacity: .92; }
+  .para-vos {
+    position: relative; margin-top: 6px; padding: 22px 22px 20px; max-width: 48ch;
+    background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .35); border-radius: 18px;
+  }
+  .para-vos-tit { margin: 0 0 12px; font-family: var(--display); font-weight: 700; font-size: 22px; line-height: 1.1; }
+  .para-vos ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .para-vos li { position: relative; padding-left: 28px; font-size: 17px; line-height: 1.38; }
+  .para-vos li::before { content: '✦'; position: absolute; left: 0; top: 0; color: var(--lavanda); }
+  .para-vos-nota { margin: 14px 0 0; font-size: 15px; font-weight: 300; opacity: .9; }
+  .caso { margin: 16px 0 0; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, .25); font-size: 14.5px; line-height: 1.45; }
+  .caso b { display: block; margin-bottom: 3px; font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--lavanda); }
+
+  /* ── Tarjeta del filtro ── */
+  .tarjeta-wrap { position: relative; scroll-margin-top: calc(var(--barra) + 64px); }
+  .tarjeta {
+    position: relative; overflow: hidden; background: var(--blanco); color: var(--tinta);
+    border-radius: 22px; box-shadow: 0 24px 60px rgba(30, 0, 80, .35), 0 0 0 1px rgba(255, 255, 255, .5);
+  }
+  .tarjeta-cab { padding: 18px 104px 14px 20px; }
+  .tarjeta-tit { margin: 0; font-family: var(--display); font-weight: 800; font-size: 24px; line-height: 1.05; letter-spacing: -.015em; }
+  .tarjeta-barra { height: 6px; background: var(--velo); }
+  .tarjeta-barra span { display: block; width: 0; height: 100%; background: linear-gradient(90deg, var(--violeta-2), var(--violeta)); transition: width .35s ease; }
+  #app { padding: 22px 18px 26px; outline: none; }
+  @media (min-width: 520px) { #app { padding: 26px 28px 30px; } .tarjeta-cab { padding-left: 28px; } }
+  .sello {
+    position: absolute; z-index: 3; top: -42px; right: -6px; width: 98px; height: 98px; border-radius: 50%;
+    background: var(--blanco); box-shadow: 0 8px 24px rgba(30, 0, 80, .3); display: block;
+  }
+  .sello svg { display: block; width: 100%; height: 100%; }
+  .sello text { fill: var(--violeta); font-family: var(--display); font-weight: 800; font-size: 14.5px; letter-spacing: .06em; }
+  .sello .giro { transform-origin: 100px 100px; transform-box: view-box; animation: girar 26s linear infinite; }
+  .sello .centro { font-size: 40px; font-family: Arial, sans-serif; font-weight: 400; }
+  @keyframes girar { to { transform: rotate(360deg); } }
+  @media (min-width: 980px) { .sello { width: 124px; height: 124px; top: -54px; right: -40px; } }
+  noscript p { margin: 0; padding: 22px 18px; font-size: 16px; }
+
+  /* ── Preguntas ── */
+  .paso { display: block; margin: 0 0 10px; color: var(--violeta); font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+  .pregunta, .titulo-chico { margin: 0; outline: none; overflow-wrap: break-word; font-family: var(--display); letter-spacing: -.015em; }
+  .pregunta { color: var(--tinta); font-weight: 700; font-size: clamp(23px, 6vw, 28px); line-height: 1.12; }
+  .titulo-chico { color: var(--tinta); font-weight: 800; font-size: clamp(27px, 7.4vw, 34px); line-height: 1.05; }
+  .ayuda { margin: 10px 0 0; font-size: 15px; font-weight: 400; color: var(--gris); }
+  .bajada { margin: 14px 0 0; font-size: 17px; font-weight: 300; }
+  .ops { display: grid; gap: 10px; margin-top: 20px; }
+  .op {
+    display: flex; align-items: center; gap: 14px; width: 100%; min-height: 56px; padding: 11px 14px;
+    background: var(--blanco); color: var(--tinta); border: 1.5px solid var(--velo-2); border-radius: 14px;
+    text-align: left; font-size: 16.5px; font-weight: 500; line-height: 1.25; cursor: pointer;
+    transition: background .15s, color .15s, border-color .15s, transform .08s; -webkit-tap-highlight-color: transparent;
+  }
+  @media (hover: hover) { .op:hover { background: var(--velo); border-color: var(--violeta); } }
+  .op:active { transform: scale(.99); }
+  .op:focus-visible { outline: 3px solid var(--violeta-osc); outline-offset: 2px; }
+  .op .tecla {
+    flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px;
+    background: var(--velo); color: var(--violeta); font-size: 13px; font-weight: 800;
+  }
+  .op[aria-pressed="true"] { background: var(--violeta); border-color: var(--violeta); color: var(--blanco); }
+  .op[aria-pressed="true"] .tecla { background: var(--blanco); color: var(--violeta); }
+  .otro-caja { display: grid; gap: 10px; margin-top: 10px; }
+  .campos { display: grid; gap: 16px; margin-top: 22px; }
+  .campo label { display: block; margin-bottom: 6px; color: var(--violeta); font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+  .campo label small { font-weight: 400; letter-spacing: .02em; text-transform: none; color: var(--gris); font-size: 12px; }
+  .campo input, .otro-caja input {
+    width: 100%; min-height: 52px; padding: 12px 14px; font-size: 17px;
+    background: var(--blanco); border: 1.5px solid var(--velo-2); border-radius: 12px; outline: none;
+  }
+  .campo input:focus, .otro-caja input:focus { border-color: var(--violeta); box-shadow: 0 0 0 3px var(--velo-2); }
+  .campo input[aria-invalid="true"] { border-color: var(--error); }
+  .campo .ayuda-campo { margin: 6px 0 0; font-size: 13px; color: var(--gris); }
+  .error { margin: 6px 0 0; font-size: 14px; color: var(--error); }
+  .trampa { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .btn {
+    display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 58px;
+    margin-top: 20px; padding: 14px 20px; border: 0; border-radius: 999px; cursor: pointer;
+    background: var(--violeta); color: var(--blanco); text-decoration: none; text-align: center;
+    font-family: var(--display); font-size: 19px; font-weight: 700; letter-spacing: .01em; line-height: 1.1;
+    box-shadow: 0 10px 24px rgba(98, 0, 234, .28);
+  }
+  @media (hover: hover) { .btn:hover { background: var(--violeta-osc); } }
+  .btn:focus-visible { outline: 3px solid var(--violeta-osc); outline-offset: 3px; }
+  .btn .flecha { font-family: Arial, sans-serif; font-weight: 400; }
+  .btn.chico { min-height: 50px; font-size: 17px; margin-top: 0; }
+  .btn.wa { background: #1FA855; box-shadow: 0 10px 24px rgba(31, 168, 85, .28); }
+  @media (hover: hover) { .btn.wa:hover { background: #168A44; } }
+  .atras {
+    display: inline-flex; align-items: center; gap: 6px; margin-top: 20px; padding: 8px 0;
+    background: none; border: 0; cursor: pointer; color: var(--violeta);
+    font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+  }
+  .atras:focus-visible, .link:focus-visible { outline: 2px solid var(--violeta); outline-offset: 3px; }
+  .link { background: none; border: 0; padding: 0; cursor: pointer; color: var(--violeta); text-decoration: underline; font-size: 15px; }
+  .burbuja {
+    margin-top: 12px; padding: 14px 16px; background: var(--velo); border-radius: 4px 14px 14px 14px;
+    white-space: pre-wrap; overflow-wrap: anywhere; font-size: 15px; line-height: 1.5;
+  }
+  .burbuja-cab { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 24px; }
+  .listo { margin: 16px 0 0; padding: 12px 14px; background: var(--velo); border-left: 3px solid var(--violeta); border-radius: 8px; font-size: 16px; }
+  .nota { margin: 14px 0 0; font-size: 14px; color: var(--gris); }
+  .nota b { font-weight: 600; color: var(--tinta); }
+  .entra { animation: entra .32s ease both; }
+  @keyframes entra { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+  /* ── Cinta ── */
+  .cinta { overflow: hidden; background: var(--blanco); border-bottom: 1px solid var(--velo-2); }
+  .cinta-pista { display: flex; width: max-content; animation: cinta 46s linear infinite; }
+  .cinta span {
+    padding: 18px 0 16px; white-space: nowrap; color: var(--violeta); font-family: var(--display); font-weight: 800;
+    font-size: clamp(24px, 5vw, 38px); line-height: 1; letter-spacing: -.015em;
+  }
+  .cinta span.it { color: var(--tinta); }
+  .cinta i { font-style: normal; margin: 0 22px; color: var(--lavanda); font-family: Arial, sans-serif; font-weight: 400; font-size: .7em; vertical-align: .12em; }
+  @keyframes cinta { to { transform: translateX(-50%); } }
+
+  /* ── Secciones ── */
+  .seccion { max-width: 1180px; margin: 0 auto; padding: 76px 16px; scroll-margin-top: var(--barra); }
+  @media (min-width: 920px) { .seccion { padding: 112px 32px; } }
+  .seccion + .seccion { padding-top: 0; }
+  .sec-cab { display: grid; gap: 12px; margin-bottom: 36px; }
+  @media (min-width: 920px) { .sec-cab { grid-template-columns: auto 1fr; column-gap: 34px; align-items: end; margin-bottom: 52px; } .sec-cab .num { grid-row: span 3; } }
+  .num {
+    color: transparent; -webkit-text-stroke: 1.5px var(--violeta); font-family: var(--display); font-weight: 800; line-height: .8;
+    font-size: clamp(72px, 18vw, 150px); letter-spacing: -.04em;
+  }
+  .sec-label { margin: 0; color: var(--violeta); font-size: 12px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+  .sec-h2 {
+    margin: 0; color: var(--tinta); font-family: var(--display); font-weight: 800; line-height: 1;
+    font-size: clamp(32px, 7.4vw, 60px); letter-spacing: -.03em; overflow-wrap: break-word;
+  }
+  .sec-intro { margin: 0; max-width: 48ch; font-size: 19px; font-weight: 300; line-height: 1.45; color: var(--gris); }
+
+  .sino { display: grid; gap: 18px; }
+  @media (min-width: 820px) { .sino { grid-template-columns: 1fr 1fr; gap: 26px; } }
+  .col { position: relative; overflow: hidden; padding: 28px 22px 32px; border-radius: 22px; }
+  @media (min-width: 820px) { .col { padding: 36px 34px 40px; } }
+  .col h3 {
+    position: relative; z-index: 1; margin: 0 0 18px; font-family: var(--display); font-weight: 800; line-height: .85;
+    font-size: clamp(68px, 18vw, 110px); letter-spacing: -.04em;
+  }
+  .col ul { position: relative; z-index: 1; list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+  .col li { position: relative; padding-left: 32px; font-size: 18px; line-height: 1.4; }
+  .col-si { background: linear-gradient(150deg, var(--violeta-2), var(--violeta)); color: var(--blanco); }
+  .col-si .semitono i:nth-child(1) { -webkit-mask-image: radial-gradient(circle at 100% 0, #000 0 22%, transparent 58%); mask-image: radial-gradient(circle at 100% 0, #000 0 22%, transparent 58%); }
+  .col-si .semitono i:nth-child(2) { -webkit-mask-image: radial-gradient(circle at 100% 0, #000 0 14%, transparent 40%); mask-image: radial-gradient(circle at 100% 0, #000 0 14%, transparent 40%); }
+  .col-si .semitono i:nth-child(3) { -webkit-mask-image: radial-gradient(circle at 100% 0, #000 0 7%, transparent 24%); mask-image: radial-gradient(circle at 100% 0, #000 0 7%, transparent 24%); }
+  .col-si li::before { content: '✦'; position: absolute; left: 0; top: 0; color: var(--lavanda); }
+  .col-no { background: var(--velo); }
+  .col-no h3 { color: transparent; -webkit-text-stroke: 1.5px var(--violeta); }
+  .col-no li { color: #3A3150; }
+  .col-no li::before { content: '✕'; position: absolute; left: 2px; top: 0; color: var(--violeta); font-weight: 700; font-family: Arial, sans-serif; }
+
+  .pasos { list-style: none; margin: 0; padding: 0; display: grid; }
+  @media (min-width: 720px) { .pasos { grid-template-columns: 1fr 1fr; column-gap: 28px; } }
+  @media (min-width: 1100px) { .pasos { grid-template-columns: repeat(4, 1fr); } }
+  .paso-item { padding: 24px 0 34px; border-top: 2px solid var(--violeta); }
+  .paso-n { display: block; color: var(--violeta); font-family: var(--display); font-weight: 800; line-height: .8; font-size: 56px; letter-spacing: -.04em; }
+  .paso-item h3 { margin: 16px 0 10px; font-family: var(--display); font-weight: 700; line-height: 1.08; font-size: 23px; letter-spacing: -.015em; }
+  .paso-item p { margin: 0; max-width: 34ch; font-size: 16.5px; font-weight: 400; color: var(--gris); }
+
+  .seguimos { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; counter-reset: s; }
+  @media (min-width: 720px) { .seguimos { grid-template-columns: 1fr 1fr; gap: 18px; } }
+  @media (min-width: 1100px) { .seguimos { grid-template-columns: repeat(4, 1fr); } }
+  .seg-item { position: relative; padding: 24px 22px 26px; background: var(--velo); border-radius: 20px; }
+  .seg-item .cuando { display: inline-block; padding: 6px 12px; border-radius: 999px; background: var(--violeta); color: var(--blanco); font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+  .seg-item h3 { margin: 16px 0 8px; font-family: var(--display); font-weight: 700; line-height: 1.1; font-size: 22px; letter-spacing: -.015em; }
+  .seg-item p { margin: 0; font-size: 16px; color: var(--gris); }
+  .seg-item:last-child { background: var(--tinta); color: var(--blanco); }
+  .seg-item:last-child p { color: rgba(255, 255, 255, .78); }
+  .seg-item:last-child .cuando { background: var(--lavanda); color: var(--tinta); }
+
+  /* ── Cierre ── */
+  .cierre { position: relative; overflow: hidden; background: linear-gradient(135deg, var(--violeta-2), var(--violeta) 60%, #4B00B8); color: var(--blanco); text-align: center; }
+  .cierre .semitono i:nth-child(3) { -webkit-mask-image: radial-gradient(circle at 0 0, #000 0 18%, transparent 44%); mask-image: radial-gradient(circle at 0 0, #000 0 18%, transparent 44%); }
+  .cierre-in { position: relative; z-index: 2; max-width: 1000px; margin: 0 auto; padding: 96px 16px 104px; }
+  .cierre-label { margin: 0 0 18px; font-size: 12px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; opacity: .85; }
+  .cierre-h2 { margin: 0; font-family: var(--display); font-weight: 800; line-height: 1; letter-spacing: -.03em; font-size: clamp(36px, 8.4vw, 76px); overflow-wrap: break-word; }
+  .btn-blanco {
+    display: inline-flex; align-items: center; gap: 10px; margin-top: 36px; padding: 16px 28px; min-height: 58px; border-radius: 999px;
+    background: var(--blanco); color: var(--violeta); text-decoration: none; font-family: var(--display);
+    font-size: 19px; font-weight: 700; line-height: 1.1; box-shadow: 0 14px 30px rgba(20, 0, 60, .35);
+  }
+  .btn-blanco:focus-visible { outline: 3px solid var(--blanco); outline-offset: 4px; }
+  @media (hover: hover) { .btn-blanco:hover { transform: translateY(-2px); } }
+  .btn-blanco .flecha { font-family: Arial, sans-serif; font-weight: 400; }
+
+  /* ── Pie ── */
+  .pie { max-width: 1180px; margin: 0 auto; padding: 42px 16px 36px; display: grid; gap: 20px; color: var(--tinta); font-size: 14px; }
+  @media (min-width: 820px) { .pie { grid-template-columns: 1.3fr 1fr auto; align-items: end; padding: 52px 32px 44px; } }
+  .pie-marca span { display: block; margin-top: 8px; color: var(--gris); font-size: 15px; }
+  .pie-links { display: grid; gap: 4px; }
+  .pie-links a { text-decoration: none; color: var(--violeta); font-weight: 500; }
+  .pie-links a:hover { text-decoration: underline; }
+  .pie-meta { margin: 0; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; line-height: 1.7; color: var(--gris); }
+
+  .dev { position: fixed; left: 0; right: 0; bottom: 0; z-index: 90; padding: 8px 16px; background: #FFF4CC; color: #5A4500; font-size: 13px; text-align: center; }
+
+  /* ── Aparecen al bajar ── */
+  .js .revela { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+  .js .revela.visto { opacity: 1; transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .entra, .cinta-pista, .sello .giro { animation: none; }
+    .tarjeta-barra span { transition: none; }
+    .js .revela { opacity: 1; transform: none; transition: none; }
+  }
+</style>
 </head>
 <body>
-  <a class="skip-link" href="#filtro">Ir a las preguntas</a>
+<a class="saltar" href="#filtro">Ir a las preguntas</a>
 
-  <!-- Navegación y acceso directo al formulario -->
-  <header class="campaign-header">
-    <div class="container header-inner">
-      <a class="brand" href="./" aria-label="ZigoDev, inicio">
-        <img src="img/favicon.svg" alt="" width="34" height="34">
-        <span>Zigo Dev</span>
-      </a>
-      <nav class="campaign-nav" aria-label="Secciones">
-        <a href="#que">Qué hacemos</a>
-        <a href="#como">Cómo trabajamos</a>
-      </nav>
-      <a class="pill" href="#filtro">Aplicar <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
-    </div>
-  </header>
+<header class="barra-top">
+  <a class="marca" href="https://zigodev.com.ar/" aria-label="ZigoDev, inicio">
+    <img src="https://zigodev.com.ar/img/favicon.svg" alt="" width="34" height="34">
+    <span><b>Zigo Dev</b><small>Software a medida</small></span>
+  </a>
+  <nav class="nav" aria-label="Secciones">
+    <a href="#que">Qué hacemos</a>
+    <a href="#pasos">Paso a paso</a>
+    <a href="#seguimos">Cómo seguimos</a>
+  </nav>
+  <a class="btn-top" href="#filtro">Empezar</a>
+</header>
 
-  <main>
-    <!-- Presentación de campañas y formulario de calificación -->
-    <section class="campaign-hero" aria-labelledby="hero-title">
-      <div class="container hero-layout">
-        <div class="hero-copy">
-          <h1 id="hero-title">Publicidad en redes para <span data-niche="audience">negocios de servicios</span></h1>
-          <p class="hero-description">Creamos y gestionamos tu campaña para que más <span data-niche="customers">clientes</span> te escriban por WhatsApp.</p>
-          <p class="hero-meta">6 preguntas <span aria-hidden="true">·</span> 1 minuto <span aria-hidden="true">·</span> seguimos por WhatsApp</p>
-        </div>
+<main id="top">
+  <section class="hero" aria-labelledby="h-hero">
+    <div class="semitono" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="hero-in">
+      <div class="hero-copy">
+        <p class="hero-label">ZigoDev · Argentina y LATAM</p>
+        <h1 class="hero-h1" id="h-hero"><span data-txt="h1a">Sistemas, webs y tiendas</span> <em data-txt="h1b">a medida de tu negocio</em></h1>
+        <p class="hero-sub" data-txt="sub">Contanos qué necesitás resolver y te decimos cómo lo armaríamos.</p>
+        <p class="hero-micro">6 preguntas · 1 minuto · Nico te responde por WhatsApp</p>
+      </div>
 
-        <section class="questionnaire" id="filtro" aria-labelledby="form-title" tabindex="-1">
-          <a class="form-stamp" href="#filtro" aria-label="Ir a las preguntas">
-            <span aria-hidden="true">ZigoDev</span>
-            <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
-            <span aria-hidden="true">Campañas</span>
-          </a>
-          <div class="form-card">
-            <header class="form-header">
-              <h2 id="form-title">Veamos si <span>encajamos</span></h2>
-            </header>
-            <progress id="form-progress" value="0" max="7" aria-label="Progreso del formulario"></progress>
-            <!-- crecer.js monta acá el selector, las preguntas y el resumen para WhatsApp. -->
-            <div class="form-body" id="questionnaire">
-              <noscript>
-                <p>Activá JavaScript para completar el formulario o <a href="https://wa.me/5491178258076">escribinos por WhatsApp</a>.</p>
-              </noscript>
-            </div>
+      <div class="tarjeta-wrap" id="filtro">
+        <a class="sello" href="#filtro" aria-label="Ir a las preguntas">
+          <svg viewBox="0 0 200 200" aria-hidden="true">
+            <defs><path id="circulo" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs>
+            <g class="giro"><text><textPath href="#circulo" textLength="462" lengthAdjust="spacing">ZIGODEV ✦ SISTEMAS ✦ WEBS ✦ TIENDAS ✦</textPath></text></g>
+            <text class="centro" x="100" y="114" text-anchor="middle">↓</text>
+          </svg>
+        </a>
+        <div class="tarjeta">
+          <div class="tarjeta-cab">
+            <h2 class="tarjeta-tit">Contanos tu <em>proyecto</em></h2>
           </div>
-        </section>
-
-        <aside class="fit-panel" aria-labelledby="fit-title">
-          <h2 id="fit-title">Es para vos si…</h2>
-          <ul id="fit-list">
-            <li>Ya vendés y querés más clientes</li>
-            <li>Tenés lugar para atender más</li>
-            <li>Alguien contesta los mensajes en el día</li>
-          </ul>
-          <p>¿No cumplís todo? Completalo igual y lo vemos juntos.</p>
-        </aside>
-      </div>
-    </section>
-
-    <div class="campaign-band" aria-hidden="true">Publicidad en redes</div>
-
-    <!-- Alcance del servicio -->
-    <section class="campaign-section services-section" id="que" aria-labelledby="services-title">
-      <div class="container">
-        <div class="section-heading" data-reveal>
-          <p class="section-label">Qué hacemos</p>
-          <h2 id="services-title">Campañas para <span>generar consultas.</span></h2>
-          <p class="section-description">Hacemos publicidad en Instagram y Facebook para que las consultas de potenciales clientes lleguen directo a tu WhatsApp.</p>
-        </div>
-        <div class="scope-grid" data-reveal>
-          <article class="scope-panel scope-included">
-            <h3>Sí</h3>
-            <ul>
-              <li><i class="fa-solid fa-check" aria-hidden="true"></i> Definimos a quién le hablamos, qué mensaje usamos y qué anuncios publicamos.</li>
-              <li><i class="fa-solid fa-check" aria-hidden="true"></i> Conectamos los anuncios con el WhatsApp de tu negocio.</li>
-              <li><i class="fa-solid fa-check" aria-hidden="true"></i> Filtramos las consultas para que lleguen personas interesadas en tu servicio.</li>
-              <li><i class="fa-solid fa-check" aria-hidden="true"></i> Revisamos los resultados cada mes y ajustamos la inversión según qué anuncios generan más consultas.</li>
-            </ul>
-          </article>
-          <article class="scope-panel scope-excluded">
-            <h3>No</h3>
-            <ul>
-              <li><i class="fa-solid fa-xmark" aria-hidden="true"></i> Contenido para el feed o gestión de tus redes sociales.</li>
-              <li><i class="fa-solid fa-xmark" aria-hidden="true"></i> Campañas para sumar seguidores o likes.</li>
-              <li><i class="fa-solid fa-xmark" aria-hidden="true"></i> Promociones que te traen consultas a costa de tu margen.</li>
-            </ul>
-          </article>
+          <div class="tarjeta-barra" aria-hidden="true"><span id="progreso"></span></div>
+          <div id="app" tabindex="-1" aria-live="polite">
+            <noscript><p>Para completar las preguntas necesitás JavaScript activado. También podés escribirle a Nico por WhatsApp al +54 9 11 7825-8076.</p></noscript>
+          </div>
         </div>
       </div>
-    </section>
 
-    <!-- Proceso desde el formulario hasta el seguimiento de la campaña -->
-    <section class="campaign-section process-section" id="como" aria-labelledby="process-title">
-      <div class="container">
-        <div class="section-heading" data-reveal>
-          <p class="section-label">Cómo trabajamos</p>
-          <h2 id="process-title">Cuatro pasos <span>para arrancar.</span></h2>
-        </div>
-        <ol class="process-grid" data-reveal>
-          <li>
-            <h3>Respondés 6 preguntas</h3>
-            <p>Completás el formulario de arriba y nos mandás tus respuestas por WhatsApp.</p>
-          </li>
-          <li>
-            <h3>Charlamos 15 minutos</h3>
-            <p>Conocemos tu negocio, cuánto te deja un <span data-niche="customer">cliente</span> nuevo y si la campaña tiene sentido para vos.</p>
-          </li>
-          <li>
-            <h3>Armamos y lanzamos</h3>
-            <p>Preparamos el público, el mensaje y los anuncios. Las consultas llegan a tu WhatsApp.</p>
-          </li>
-          <li>
-            <h3>Medimos y ajustamos</h3>
-            <p>Identificamos qué anuncios atraen a más <span data-niche="customers">clientes</span> y ajustamos la inversión.</p>
-          </li>
-        </ol>
+      <div class="para-vos">
+        <p class="para-vos-tit">Es para vos si…</p>
+        <ul id="para-vos">
+          <li>Tenés un negocio funcionando y querés ordenarlo o hacerlo crecer</li>
+          <li>Buscás algo hecho a tu medida, no una plantilla</li>
+          <li>Querés hablar con quien lo desarrolla</li>
+        </ul>
+        <p class="para-vos-nota">¿No cumplís todo? Completalo igual y lo vemos juntos.</p>
+        <p class="caso" id="caso"><b>Hecho por ZigoDev</b><span data-txt="caso">Más de 50 proyectos entregados en Argentina y LATAM.</span></p>
       </div>
-    </section>
-
-    <!-- Cierre con regreso al formulario -->
-    <section class="campaign-close" aria-labelledby="close-title">
-      <div class="container" data-reveal>
-        <p class="section-label">Publicidad en redes · ZigoDev</p>
-        <h2 id="close-title">Menos curiosos, <span>más <span data-niche="customers">clientes</span>.</span></h2>
-        <a class="pill" href="#filtro">Ver si encajamos <i class="fa-solid fa-arrow-up" aria-hidden="true"></i></a>
-      </div>
-    </section>
-  </main>
-
-  <!-- Contacto y crédito de ZigoDev -->
-  <footer class="container campaign-footer">
-    <div class="footer-brand">
-      <a class="brand" href="./">
-        <img src="img/favicon.svg" alt="" width="34" height="34">
-        <span>Zigo Dev</span>
-      </a>
-      <p>Diseño web, automatización y marketing</p>
     </div>
-    <nav aria-label="Contacto">
-      <a href="./">zigodev.com.ar</a>
-      <a href="https://www.instagram.com/zigodev.agency/" target="_blank" rel="noopener noreferrer">@zigodev.agency</a>
-      <a href="https://wa.me/5491178258076" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-    </nav>
-    <p class="footer-meta">Argentina · © 2026 ZigoDev</p>
-    <p class="footer-credit">Hecho por <a href="https://zigodev.com.ar" target="_blank" rel="noopener noreferrer">zigodev</a></p>
-  </footer>
+  </section>
+
+  <div class="cinta" aria-hidden="true">
+    <div class="cinta-pista">
+      <span>Sistemas a medida<i>✦</i></span><span class="it">portales inmobiliarios<i>✦</i></span><span>Webs para empresas<i>✦</i></span><span class="it">tiendas online<i>✦</i></span><span>Chatbots con IA<i>✦</i></span><span class="it">+50 proyectos entregados<i>✦</i></span>
+      <span>Sistemas a medida<i>✦</i></span><span class="it">portales inmobiliarios<i>✦</i></span><span>Webs para empresas<i>✦</i></span><span class="it">tiendas online<i>✦</i></span><span>Chatbots con IA<i>✦</i></span><span class="it">+50 proyectos entregados<i>✦</i></span>
+    </div>
+  </div>
+
+  <section class="seccion" id="que" aria-labelledby="h-que">
+    <div class="sec-cab revela">
+      <span class="num" aria-hidden="true">01</span>
+      <p class="sec-label">Qué hacemos</p>
+      <h2 class="sec-h2" id="h-que">Software que se usa. <em>Hecho a medida.</em></h2>
+      <p class="sec-intro">Diseñamos y programamos <span data-txt="cosa">tu proyecto</span> desde cero, pensado para cómo trabaja tu negocio.</p>
+    </div>
+    <div class="sino">
+      <div class="col col-si revela">
+        <div class="semitono" aria-hidden="true"><i></i><i></i><i></i></div>
+        <h3>Sí</h3>
+        <ul>
+          <li>Diseño personalizado, que se ve bien en el celu y en la compu.</li>
+          <li>Panel de administración para que cargues y cambies todo vos.</li>
+          <li>Integraciones que ya usás: Mercado Pago, WhatsApp, turnos y reservas.</li>
+          <li>Chatbot con IA que responde consultas cuando no estás.</li>
+        </ul>
+      </div>
+      <div class="col col-no revela">
+        <h3>No</h3>
+        <ul>
+          <li>Plantillas genéricas que te obligan a trabajar como dice el programa.</li>
+          <li>Funciones que no vas a usar y encarecen el proyecto.</li>
+          <li>Pasarte un precio sin entender antes qué necesitás.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" id="pasos" aria-labelledby="h-pasos">
+    <div class="sec-cab revela">
+      <span class="num" aria-hidden="true">02</span>
+      <p class="sec-label">Paso a paso</p>
+      <h2 class="sec-h2" id="h-pasos">Así armamos <em data-txt="cosa">tu proyecto</em></h2>
+    </div>
+    <ol class="pasos" id="lista-pasos">
+      <li class="paso-item revela">
+        <span class="paso-n" aria-hidden="true">01</span>
+        <h3>Diagnóstico</h3>
+        <p>Entendemos cómo trabajás hoy y qué tiene que resolver el proyecto.</p>
+      </li>
+      <li class="paso-item revela">
+        <span class="paso-n" aria-hidden="true">02</span>
+        <h3>Propuesta</h3>
+        <p>Te pasamos alcance, plazos y precio antes de arrancar.</p>
+      </li>
+      <li class="paso-item revela">
+        <span class="paso-n" aria-hidden="true">03</span>
+        <h3>Diseño y desarrollo</h3>
+        <p>Diseñamos y programamos a medida. Vas viendo los avances.</p>
+      </li>
+      <li class="paso-item revela">
+        <span class="paso-n" aria-hidden="true">04</span>
+        <h3>Entrega y puesta en marcha</h3>
+        <p>Lo publicamos, te mostramos cómo usarlo y queda andando.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="seccion" id="seguimos" aria-labelledby="h-seguimos">
+    <div class="sec-cab revela">
+      <span class="num" aria-hidden="true">03</span>
+      <p class="sec-label">Cómo seguimos</p>
+      <h2 class="sec-h2" id="h-seguimos">Terminás las preguntas <em>y esto es lo que pasa</em></h2>
+    </div>
+    <ol class="seguimos">
+      <li class="seg-item revela">
+        <span class="cuando">Ahora</span>
+        <h3>Respondés 6 preguntas</h3>
+        <p>Acá arriba, en un minuto. Sin registrarte en ningún lado.</p>
+      </li>
+      <li class="seg-item revela">
+        <span class="cuando">Al terminar</span>
+        <h3>Mandás el WhatsApp</h3>
+        <p>Se abre con tus respuestas ya escritas. Solo tenés que enviarlo.</p>
+      </li>
+      <li class="seg-item revela">
+        <span class="cuando">Menos de 24 h</span>
+        <h3>Nico te responde</h3>
+        <p>Lee tu caso y te escribe para coordinar una charla corta.</p>
+      </li>
+      <li class="seg-item revela">
+        <span class="cuando">Charla de 15 min</span>
+        <h3>Vemos si tiene sentido</h3>
+        <p>Te contamos cómo armaríamos <span data-txt="cosa">tu proyecto</span> y, si te cierra, te pasamos la propuesta.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="cierre" aria-labelledby="h-cierre">
+    <div class="semitono" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="cierre-in revela">
+      <p class="cierre-label">ZigoDev · Diseño web, IA y automatización</p>
+      <h2 class="cierre-h2" id="h-cierre">Contanos qué necesitás. <em>Nico te responde.</em></h2>
+      <a class="btn-blanco" href="#filtro">Empezar las preguntas <span class="flecha" aria-hidden="true">↑</span></a>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="pie-marca">
+    <a class="marca" href="https://zigodev.com.ar/"><img src="https://zigodev.com.ar/img/favicon.svg" alt="" width="34" height="34"><span><b>Zigo Dev</b></span></a>
+    <span>Diseño web, IA y automatización</span>
+  </div>
+  <nav class="pie-links" aria-label="Contacto">
+    <a href="https://zigodev.com.ar/">zigodev.com.ar</a>
+    <a href="https://www.instagram.com/zigodev.agency/" target="_blank" rel="noopener noreferrer">@zigodev.agency</a>
+    <a href="https://wa.me/5491178258076" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+  </nav>
+  <p class="pie-meta">Argentina · LATAM<br>© 2026 ZigoDev</p>
+</footer>
+<div class="dev" id="dev" hidden></div>
+
+<script>
+(function () {
+  'use strict';
+
+  const CONFIG = Object.assign({ backendUrl: '', whatsapp: '', whatsappVisible: '', pixelId: '' },
+    window.ZD_CONFIG || {}, window.ZD_CONFIG_OVERRIDE || {});
+  CONFIG.whatsapp = String(CONFIG.whatsapp || '').replace(/\D/g, '');
+  const reducido = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ═══ PREGUNTAS Y TEXTOS POR NICHO ═══
+     La inversión va en la pregunta 4 (antes era la 6 y ahí se caían todos) y siempre tiene
+     una salida sin compromiso. Las dos últimas son fáciles para que el que llegó, termine. */
+  const ORIENTAR = 'Prefiero que Nico me oriente';
+  const inversion = rangos => ({
+    id: 'inversion', corto: 'Inversión', titulo: '¿Qué inversión tenés en mente para este proyecto?',
+    ayuda: 'Un estimado alcanza. Si no lo tenés claro, elegí la última y lo vemos en la charla.',
+    opciones: rangos.concat([ORIENTAR])
+  });
+  const RANGO_WEB = ['Hasta USD 1.000', 'Entre USD 1.000 y 3.000', 'Más de USD 3.000'];
+  const RANGO_TIENDA = ['Hasta USD 2.000', 'Entre USD 2.000 y 5.000', 'Más de USD 5.000'];
+  const rol = (titulo, si) => ({ id: 'rol', corto: 'Rol', titulo: titulo, opciones: [si || 'Sí, es mío', 'Soy socio/a', 'Trabajo ahí y participo de la decisión'] });
+  const plazo = { id: 'plazo', corto: 'Cuándo', titulo: '¿Cuándo te gustaría arrancar?', opciones: ['Lo antes posible', 'En 1 a 3 meses', 'Estoy viendo opciones'] };
+
+  const GENERAL = {
+    h1a: 'Sistemas, webs y tiendas', h1b: 'a medida de tu negocio',
+    sub: 'Contanos qué necesitás resolver y te decimos cómo lo armaríamos.',
+    cosa: 'tu proyecto', caso: 'Más de 50 proyectos entregados en Argentina y LATAM.',
+    paraVos: ['Tenés un negocio funcionando y querés ordenarlo o hacerlo crecer', 'Buscás algo hecho a tu medida, no una plantilla', 'Querés hablar con quien lo desarrolla']
+  };
+
+  const NICHOS = {
+    sistemas: {
+      nombre: 'Un sistema para ordenar mi pyme',
+      h1a: 'Un sistema a medida', h1b: 'para ordenar tu pyme',
+      sub: 'Ventas, clientes, stock o turnos en un solo lugar, armado para cómo trabajás vos.',
+      cosa: 'tu sistema',
+      caso: 'PASAlert: sistema de gestión de pólizas para brokers, con clientes, vencimientos y comisiones.',
+      paraVos: ['Hay un proceso que te quita horas cada semana', 'Hoy se maneja con planillas y WhatsApp', 'Querés un sistema que se adapte a tu forma de trabajar'],
+      preguntas: [
+        rol('¿La pyme es tuya?', 'Sí, es mía'),
+        { id: 'proceso', corto: 'Quiere ordenar', titulo: '¿Qué querés ordenar con un sistema?', otro: true,
+          opciones: ['Ventas y clientes', 'Turnos y reservas', 'Stock y pedidos', 'Atención de consultas con chatbot IA', 'Otro'] },
+        { id: 'hoy', corto: 'Hoy lo maneja con', titulo: '¿Cómo lo manejan hoy?', opciones: ['Planillas de Excel', 'WhatsApp y mensajes', 'Un sistema que nos queda corto', 'Todavía no está organizado'] },
+        inversion(RANGO_WEB),
+        { id: 'equipo', corto: 'Lo usarían', titulo: '¿Cuántas personas usarían el sistema?', opciones: ['1 a 3', '4 a 10', '11 a 30', 'Más de 30'] },
+        plazo
+      ]
+    },
+    inmobiliarias: {
+      nombre: 'Un portal para mi inmobiliaria',
+      h1a: 'Tu propio portal', h1b: 'para tu inmobiliaria',
+      sub: 'Tus propiedades en tu web, con panel para cargarlas y consultas directo a tu WhatsApp.',
+      cosa: 'tu portal',
+      caso: 'LG Propiedades: sitio inmobiliario con panel para cargar y gestionar propiedades en venta y alquiler.',
+      paraVos: ['Querés depender menos de los portales', 'Tenés una zona de trabajo definida', 'Alguien responde consultas y coordina visitas'],
+      preguntas: [
+        rol('¿La inmobiliaria es tuya?', 'Sí, es mía'),
+        { id: 'objetivo', corto: 'Quiere captar', titulo: '¿Qué querés captar más?', opciones: ['Propietarios que quieren vender', 'Propietarios que quieren alquilar', 'Compradores e inquilinos', 'Un poco de todo'] },
+        { id: 'hoy', corto: 'Consultas hoy', titulo: '¿Por dónde te llegan hoy las consultas?', opciones: ['Portales inmobiliarios', 'Redes y WhatsApp', 'Mi web', 'Referidos', 'Me llegan pocas'] },
+        inversion(RANGO_WEB),
+        { id: 'propiedades', corto: 'Trabaja con', titulo: '¿Con qué propiedades trabajás más?', opciones: ['Casas y departamentos', 'Terrenos y desarrollos', 'Locales y oficinas', 'De todo un poco'] },
+        plazo
+      ]
+    },
+    webs: {
+      nombre: 'Una web para mi empresa',
+      h1a: 'Una web que trae', h1b: 'consultas a tu empresa',
+      sub: 'Diseño a medida, rápida en el celu y pensada para que te escriban.',
+      cosa: 'tu web',
+      caso: 'Más de 50 proyectos entregados en Argentina y LATAM, de sitios institucionales a plataformas.',
+      paraVos: ['Vendés a empresas o a particulares', 'Tu web actual no te trae consultas (o no tenés)', 'Querés una imagen a la altura de tu servicio'],
+      preguntas: [
+        rol('¿La empresa es tuya?', 'Sí, es mía'),
+        { id: 'sitio', corto: 'Web actual', titulo: '¿Tu empresa ya tiene web?', opciones: ['No, sería la primera', 'Sí, pero hay que renovarla', 'Sí, quiero otra para un proyecto nuevo'] },
+        { id: 'objetivo', corto: 'Objetivo', titulo: '¿Qué tiene que lograr la web?', otro: true,
+          opciones: ['Traer consultas y presupuestos', 'Mostrar servicios y trabajos', 'Tomar turnos o reservas', 'Otro'] },
+        inversion(RANGO_WEB),
+        { id: 'contenido', corto: 'Contenido', titulo: '¿Ya tenés textos, fotos y logo?', opciones: ['Sí, está todo listo', 'Tengo una parte', 'Necesito ayuda con eso'] },
+        plazo
+      ]
+    },
+    ecommerce: {
+      nombre: 'Una tienda online',
+      h1a: 'Una tienda online', h1b: 'que vende sola',
+      sub: 'Catálogo, carrito y pagos online integrados para que compren sin escribirte.',
+      cosa: 'tu tienda',
+      caso: 'Tiendas en WooCommerce, Shopify y Tienda Nube, con pasarelas de pago integradas.',
+      paraVos: ['Tenés productos listos para vender', 'Querés cobrar online sin pasar por mil mensajes', 'Podés gestionar pedidos y envíos'],
+      preguntas: [
+        rol('¿El negocio es tuyo?'),
+        { id: 'hoy', corto: 'Vende hoy por', titulo: '¿Cómo vendés hoy?', opciones: ['Local físico', 'Instagram o WhatsApp', 'Marketplace', 'Ya tengo una tienda online', 'Estoy por empezar'] },
+        { id: 'catalogo', corto: 'Productos', titulo: '¿Cuántos productos querés publicar al principio?', opciones: ['Hasta 20', 'Entre 21 y 100', 'Más de 100', 'Todavía no lo sé'] },
+        inversion(RANGO_TIENDA),
+        { id: 'operacion', corto: 'Necesita', titulo: '¿Qué tiene que resolver la tienda?', opciones: ['Pagos online', 'Envíos', 'Stock y pedidos', 'Todo el proceso de compra'] },
+        plazo
+      ]
+    },
+    mercadolibre: {
+      nombre: 'Vender por fuera de Mercado Libre',
+      h1a: 'Tu tienda propia,', h1b: 'sin depender de Mercado Libre',
+      sub: 'Tus productos en tu web, con tus clientes, tus datos y un link para vender por Instagram y WhatsApp.',
+      cosa: 'tu tienda',
+      caso: 'Tiendas en WooCommerce, Shopify y Tienda Nube, con pasarelas de pago integradas.',
+      paraVos: ['Ya vendés en Mercado Libre', 'Las comisiones se te comen el margen', 'Querés clientes que vuelvan a comprarte a vos'],
+      preguntas: [
+        rol('¿La cuenta es tuya?', 'Sí, es mía'),
+        { id: 'objetivo', corto: 'Busca', titulo: '¿Qué querés lograr con tu tienda propia?', opciones: ['Pagar menos comisiones', 'Tener mis propios clientes y datos', 'Vender con un link por Instagram y WhatsApp', 'Todo eso'] },
+        { id: 'catalogo', corto: 'Publicaciones', titulo: '¿Cuántas publicaciones tenés activas?', opciones: ['Hasta 20', 'Entre 21 y 100', 'Más de 100'] },
+        inversion(RANGO_TIENDA),
+        { id: 'marca', corto: 'Marca', titulo: '¿Vendés marca propia?', opciones: ['Sí, tengo marca propia', 'Estoy armándola', 'Revendo marcas de terceros'] },
+        plazo
+      ]
+    },
+    otro: {
+      nombre: 'Otra cosa',
+      h1a: GENERAL.h1a, h1b: GENERAL.h1b, sub: GENERAL.sub, cosa: GENERAL.cosa,
+      caso: 'BLAK Ploteo: presupuestador, reservas en calendario y panel de administración, con Mercado Pago.',
+      paraVos: GENERAL.paraVos,
+      preguntas: [
+        { id: 'necesita', corto: 'Necesita', titulo: '¿Qué necesitás?', tipo: 'texto', placeholder: 'Ej: una app de turnos, un chatbot para responder consultas' },
+        rol('¿El negocio es tuyo?'),
+        { id: 'hoy', corto: 'Estado', titulo: '¿Ya tenés algo hecho?', opciones: ['Arranco de cero', 'Tengo algo y quiero mejorarlo', 'Tengo algo que no funciona'] },
+        inversion(RANGO_WEB),
+        { id: 'equipo', corto: 'Equipo', titulo: '¿Cuántos son en el equipo?', opciones: ['Solo yo', 'De 2 a 10', 'Más de 10'] },
+        plazo
+      ]
+    }
+  };
+  const ORDEN = ['sistemas', 'inmobiliarias', 'webs', 'ecommerce', 'mercadolibre', 'otro'];
+  const ALIAS = { inmobiliaria: 'inmobiliarias', sistema: 'sistemas', web: 'webs', tienda: 'ecommerce', meli: 'mercadolibre', ml: 'mercadolibre' };
+  const LETRAS = 'ABCDEFGH';
+
+  /* ═══ ESTADO (sobrevive a recargas en la misma pestaña) ═══ */
+  const CLAVE_ESTADO = 'zigodev-landing-v2';
+  const params = new URLSearchParams(location.search);
+  const esNicho = k => typeof k === 'string' && Object.prototype.hasOwnProperty.call(NICHOS, k);
+  const pedido = (params.get('n') || '').toLowerCase();
+  const nicheUrl = esNicho(pedido) ? pedido : (ALIAS[pedido] || '');
+
+  // Mismo formato que valida el Apps Script de Nico: ZD- + 8 caracteres hexadecimales.
+  function nuevoId() {
+    let s = '';
+    try { const r = new Uint8Array(4); crypto.getRandomValues(r); r.forEach(x => { s += ('0' + x.toString(16)).slice(-2); }); }
+    catch (e) { for (let i = 0; i < 8; i++) s += Math.floor(Math.random() * 16).toString(16); }
+    return 'ZD-' + s.toUpperCase();
+  }
+  function origen() {
+    let fuente = params.get('utm_source') || '';
+    if (!fuente && params.get('fbclid')) fuente = 'meta';
+    if (!fuente && document.referrer) {
+      try {
+        const host = new URL(document.referrer).hostname.replace(/^www\./, '');
+        if (!/zigodev\.com\.ar$/.test(host)) fuente = /instagram/.test(host) ? 'instagram' : /facebook|fb\.com/.test(host) ? 'facebook' : host;
+      } catch (e) {}
+    }
+    return { source: fuente || 'directo', campaign: params.get('utm_campaign') || '', content: params.get('utm_content') || '' };
+  }
+  function nuevoEstado() {
+    return {
+      id: nuevoId(), nicho: nicheUrl, desdeUrl: !!nicheUrl, paso: nicheUrl ? 'p0' : 'rubro',
+      respuestas: {}, textos: {}, hp: '', version: 0,
+      contacto: { nombre: '', negocio: '', ciudad: '', whatsapp: '', presencia: '' },
+      utm: origen(), enviados: {}, fueAWhatsApp: false
+    };
+  }
+  function leerEstado() {
+    try {
+      const s = JSON.parse(sessionStorage.getItem(CLAVE_ESTADO) || 'null');
+      if (!s || !/^ZD-[A-F0-9]{8}$/.test(s.id || '')) return null;
+      if (nicheUrl && s.nicho && s.nicho !== nicheUrl) return null;
+      return s;
+    } catch (e) { return null; }
+  }
+  function guardarEstado() { try { sessionStorage.setItem(CLAVE_ESTADO, JSON.stringify(S)); } catch (e) {} }
+  const S = leerEstado() || nuevoEstado();
+  if (!S.nicho && nicheUrl) { S.nicho = nicheUrl; S.desdeUrl = true; if (S.paso === 'rubro') S.paso = 'p0'; }
+
+  const $ = sel => document.querySelector(sel);
+  const app = $('#app');
+  const tarjeta = $('#filtro');
+  const nicho = () => (esNicho(S.nicho) ? NICHOS[S.nicho] : null);
+
+  /* ═══ PLANILLA DE NICO Y PÍXEL ═══
+     Mismo formato que manda hoy lead-tracking.js (vertical, id, version, stage, answers, contact,
+     openedWhatsApp) + campos extra para ver en qué pregunta se va cada uno. */
+  function etapa() {
+    if (S.paso === 'rubro') return 'niche';
+    if (/^p\d$/.test(S.paso)) return 'question';
+    return S.paso === 'datos' ? 'contact' : 'review';
+  }
+  function pasoLegible() {
+    if (S.paso === 'rubro') return 'Selector';
+    if (/^p\d$/.test(S.paso)) return 'Pregunta ' + (Number(S.paso.slice(1)) + 1) + '/6';
+    return S.paso === 'datos' ? 'Datos' : 'WhatsApp';
+  }
+  function payload(evento) {
+    const n = nicho();
+    S.version = (S.version || 0) + 1;
+    return {
+      vertical: S.nicho || 'sin-elegir', id: S.id, version: S.version, stage: etapa(),
+      answers: n ? n.preguntas.map(p => S.textos[p.id] || '') : [],
+      labels: n ? n.preguntas.map(p => p.corto) : [],
+      contact: { nombre: S.contacto.nombre || '', negocio: S.contacto.negocio || '', whatsapp: S.contacto.whatsapp || '', presencia: S.contacto.presencia || '', ciudad: S.contacto.ciudad || '' },
+      openedWhatsApp: !!S.fueAWhatsApp, evento: evento, paso: pasoLegible(), hp: S.hp || '',
+      origen: 'crecer.html', utm: S.utm, pagina: location.href.slice(0, 300)
+    };
+  }
+  let ultimaFirma = '';
+  function enviar(evento, op) {
+    op = op || {};
+    ultimaFirma = S.paso + '|' + JSON.stringify(S.respuestas);
+    if (!CONFIG.backendUrl) return;
+    const body = JSON.stringify(payload(evento));
+    guardarEstado();
+    const tipo = 'text/plain;charset=UTF-8';
+    if (op.beacon && navigator.sendBeacon) {
+      try { if (navigator.sendBeacon(CONFIG.backendUrl, new Blob([body], { type: tipo }))) return; } catch (e) {}
+    }
+    const intentar = quedan => {
+      try {
+        fetch(CONFIG.backendUrl, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': tipo }, body: body })
+          .catch(() => { if (quedan > 0) setTimeout(() => intentar(quedan - 1), 2500); });
+      } catch (e) {}
+    };
+    intentar(op.reintentos || 0);
+  }
+  function avanceSiCambio() {
+    if (S.fueAWhatsApp || !Object.keys(S.respuestas).length) return;
+    if (S.paso + '|' + JSON.stringify(S.respuestas) === ultimaFirma) return;
+    enviar('avance', { beacon: true });
+  }
+  window.addEventListener('pagehide', avanceSiCambio);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') avanceSiCambio(); });
+
+  function iniciarPixel() {
+    if (!CONFIG.pixelId) return;
+    /* eslint-disable */
+    !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); }; if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s); }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+    /* eslint-enable */
+    window.fbq('init', CONFIG.pixelId);
+    window.fbq('track', 'PageView');
+  }
+  function pixel(tipo, evento, datos, eventID) {
+    try { if (window.fbq) window.fbq(tipo, evento, datos || {}, { eventID: eventID || (evento + '-' + S.id) }); } catch (e) {}
+  }
+  function datosPixel() {
+    const d = { content_category: S.nicho || 'general' };
+    if (S.textos.inversion) d.presupuesto = S.textos.inversion;
+    return d;
+  }
+
+  /* ═══ PANTALLAS DEL FILTRO ═══ */
+  function el(tag, props, hijos) {
+    const e = document.createElement(tag);
+    if (props) Object.keys(props).forEach(k => {
+      const v = props[k];
+      if (v === undefined || v === null || v === false) return;
+      if (k === 'class') e.className = v;
+      else if (k === 'text') e.textContent = v;
+      else if (k.slice(0, 2) === 'on') e.addEventListener(k.slice(2), v);
+      else e.setAttribute(k, v === true ? '' : v);
+    });
+    [].concat(hijos === undefined ? [] : hijos).forEach(c => {
+      if (c === null || c === undefined || c === false) return;
+      e.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+    });
+    return e;
+  }
+  function tituloConAcento(partes) {
+    return el('h3', { class: 'titulo-chico', tabindex: '-1', 'data-foco': '1' }, [partes[0] + ' ', el('em', { text: partes[1] })]);
+  }
+  function flecha() { return el('span', { class: 'flecha', 'aria-hidden': 'true', text: '→' }); }
+  function botonAtras(fn) {
+    return el('button', { class: 'atras', type: 'button', onclick: fn }, [el('span', { 'aria-hidden': 'true', text: '←' }), 'Atrás']);
+  }
+  function opcion(letra, texto, elegida, fn) {
+    return el('button', { class: 'op', type: 'button', 'aria-pressed': elegida ? 'true' : 'false', 'data-letra': letra, onclick: e => fn(e.currentTarget) }, [
+      el('span', { class: 'tecla', 'aria-hidden': 'true', text: letra }), el('span', { text: texto })
+    ]);
+  }
+  function marcar(boton) {
+    boton.parentNode.querySelectorAll('.op').forEach(b => b.setAttribute('aria-pressed', b === boton ? 'true' : 'false'));
+  }
+
+  function vistaRubro() {
+    return el('div', { class: 'entra' }, [
+      el('span', { class: 'paso', text: 'Para empezar' }),
+      el('h3', { class: 'pregunta', id: 'q-rubro', tabindex: '-1', 'data-foco': '1', text: '¿Qué estás buscando?' }),
+      el('div', { class: 'ops', role: 'group', 'aria-labelledby': 'q-rubro' }, ORDEN.map((k, i) =>
+        opcion(LETRAS[i], NICHOS[k].nombre, S.nicho === k, b => {
+          marcar(b);
+          setTimeout(() => {
+            if (S.nicho !== k) { S.respuestas = {}; S.textos = {}; }
+            S.nicho = k;
+            S.paso = 'p0';
+            render(true);
+          }, 180);
+        })))
+    ]);
+  }
+
+  function vistaPregunta(i) {
+    const n = nicho();
+    const p = n.preguntas[i];
+    const qid = 'q-' + p.id;
+    const partes = [
+      el('span', { class: 'paso', text: 'Pregunta ' + (i + 1) + ' de ' + n.preguntas.length }),
+      el('h3', { class: 'pregunta', id: qid, tabindex: '-1', 'data-foco': '1', text: p.titulo })
+    ];
+    if (p.ayuda) partes.push(el('p', { class: 'ayuda', text: p.ayuda }));
+
+    if (p.tipo === 'texto') {
+      const input = el('input', { type: 'text', id: 'in-' + p.id, maxlength: '80', placeholder: p.placeholder || '', 'aria-labelledby': qid, autocomplete: 'off' });
+      input.value = S.textos[p.id] || '';
+      const err = el('p', { class: 'error', role: 'alert' });
+      const seguir = () => {
+        const v = input.value.trim();
+        if (v.length < 2) { err.textContent = 'Contanos en dos o tres palabras.'; input.focus(); return; }
+        guardar(i, p, 'texto', v);
+      };
+      input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); seguir(); } });
+      partes.push(el('div', { class: 'campo', style: 'margin-top:20px' }, [input, err]));
+      partes.push(el('button', { class: 'btn', type: 'button', onclick: seguir }, ['Seguir ', flecha()]));
+    } else {
+      const caja = el('div', { class: 'ops', role: 'group', 'aria-labelledby': qid });
+      let cajaOtro = null;
+      const mostrarOtro = () => {
+        if (cajaOtro) { cajaOtro.querySelector('input').focus(); return; }
+        const input = el('input', { type: 'text', maxlength: '80', placeholder: 'Contanos cuál', 'aria-label': 'Contanos cuál', autocomplete: 'off' });
+        input.value = S.respuestas[p.id] === 'otro' && S.textos[p.id] !== 'Otro' ? S.textos[p.id] : '';
+        const seguir = () => guardar(i, p, 'otro', input.value.trim() || 'Otro');
+        input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); seguir(); } });
+        cajaOtro = el('div', { class: 'otro-caja' }, [input, el('button', { class: 'btn chico', type: 'button', onclick: seguir }, ['Seguir ', flecha()])]);
+        caja.appendChild(cajaOtro);
+        input.focus({ preventScroll: true });
+      };
+      p.opciones.forEach((texto, j) => {
+        const esOtro = p.otro && texto === 'Otro';
+        const elegida = esOtro ? S.respuestas[p.id] === 'otro' : S.respuestas[p.id] === 'op' + j;
+        caja.appendChild(opcion(LETRAS[j], texto, elegida, b => {
+          marcar(b);
+          if (esOtro) { mostrarOtro(); return; }
+          if (cajaOtro) { cajaOtro.remove(); cajaOtro = null; }
+          setTimeout(() => guardar(i, p, 'op' + j, texto), 200);
+        }));
+      });
+      partes.push(caja);
+      if (S.respuestas[p.id] === 'otro' && p.otro) setTimeout(mostrarOtro, 0);
+    }
+    if (i > 0 || !S.desdeUrl) partes.push(botonAtras(() => { S.paso = i > 0 ? 'p' + (i - 1) : 'rubro'; render(true); }));
+    return el('div', { class: 'entra' }, partes);
+  }
+
+  function guardar(i, p, codigo, texto) {
+    if (i === 0 && !S.enviados.iniciada) { S.enviados.iniciada = true; pixel('trackCustom', 'EvaluacionIniciada', datosPixel()); }
+    S.respuestas[p.id] = codigo;
+    S.textos[p.id] = texto;
+    S.fueAWhatsApp = false;
+    if (i < nicho().preguntas.length - 1) S.paso = 'p' + (i + 1);
+    else S.paso = 'datos';
+    enviar('avance');
+    render(true);
+  }
+
+  function vistaDatos() {
+    const c = S.contacto;
+    const campos = [
+      { id: 'nombre', label: 'Tu nombre', auto: 'name', tipo: 'text', max: 80 },
+      { id: 'negocio', label: 'Nombre del negocio', auto: 'organization', tipo: 'text', max: 100 },
+      { id: 'ciudad', label: 'Ciudad', auto: 'address-level2', tipo: 'text', max: 80 },
+      { id: 'whatsapp', label: 'Tu WhatsApp', auto: 'tel', tipo: 'tel', max: 30, modo: 'tel', ayuda: 'Con código de área, sin 0 ni 15. Ej: 11 1234 5678' },
+      { id: 'presencia', label: 'Web o Instagram del negocio', opcional: true, auto: 'off', tipo: 'text', max: 100, placeholder: 'Sitio web o @usuario' }
+    ];
+    const inputs = {};
+    const errores = {};
+    const form = el('form', { novalidate: true, onsubmit: e => { e.preventDefault(); enviarDatos(); } });
+    const lista = el('div', { class: 'campos' });
+    campos.forEach(f => {
+      const input = el('input', {
+        id: 'f-' + f.id, name: f.id, type: f.tipo, autocomplete: f.auto, maxlength: String(f.max),
+        inputmode: f.modo || null, placeholder: f.placeholder || null, required: f.opcional ? null : true,
+        'aria-describedby': 'e-' + f.id + (f.ayuda ? ' a-' + f.id : '')
+      });
+      input.value = c[f.id] || '';
+      inputs[f.id] = input;
+      errores[f.id] = el('p', { class: 'error', id: 'e-' + f.id });
+      lista.appendChild(el('div', { class: 'campo' }, [
+        el('label', { for: 'f-' + f.id }, f.opcional ? [f.label + ' ', el('small', { text: '(opcional)' })] : [f.label]),
+        input,
+        f.ayuda ? el('p', { class: 'ayuda-campo', id: 'a-' + f.id, text: f.ayuda }) : null,
+        errores[f.id]
+      ]));
+    });
+    const trampa = el('div', { class: 'trampa', 'aria-hidden': 'true' }, [
+      el('label', { for: 'zd-hp-x7', text: 'No completar' }),
+      el('input', { id: 'zd-hp-x7', name: 'zd_hp_x7', type: 'text', tabindex: '-1', autocomplete: 'off' })
+    ]);
+    form.appendChild(lista);
+    form.appendChild(trampa);
+    form.appendChild(el('button', { class: 'btn', type: 'submit' }, ['Seguir ', flecha()]));
+    form.appendChild(el('p', { class: 'nota', text: 'Usamos estos datos solo para responderte por esta consulta.' }));
+
+    function enviarDatos() {
+      const v = {};
+      Object.keys(inputs).forEach(k => { v[k] = inputs[k].value.trim().replace(/\s+/g, ' '); });
+      const malos = {};
+      if (v.nombre.length < 2) malos.nombre = 'Poné tu nombre.';
+      if (v.negocio.length < 2) malos.negocio = 'Poné el nombre del negocio.';
+      if (v.ciudad.length < 2) malos.ciudad = '¿En qué ciudad están?';
+      const dig = v.whatsapp.replace(/\D/g, '');
+      if (dig.length < 8 || dig.length > 15) malos.whatsapp = 'Revisá el número: código de área + número.';
+      Object.keys(inputs).forEach(k => {
+        errores[k].textContent = malos[k] || '';
+        if (malos[k]) inputs[k].setAttribute('aria-invalid', 'true'); else inputs[k].removeAttribute('aria-invalid');
+      });
+      const primero = Object.keys(inputs).filter(k => malos[k])[0];
+      if (primero) { inputs[primero].focus(); return; }
+
+      S.contacto = v;
+      S.hp = trampa.querySelector('input').value;
+      S.paso = 'final';
+      enviar('contacto', { reintentos: 2 });
+      if (!S.enviados.registro) { S.enviados.registro = true; pixel('track', 'CompleteRegistration', datosPixel()); }
+      render(true);
+    }
+
+    return el('div', { class: 'entra' }, [
+      el('span', { class: 'paso', text: 'Casi listo' }),
+      tituloConAcento(['Dejanos tus datos', 'y seguimos por WhatsApp']),
+      form,
+      botonAtras(() => { S.paso = 'p' + (nicho().preguntas.length - 1); render(true); })
+    ]);
+  }
+
+  function mensajeWhatsApp() {
+    const n = nicho();
+    const c = S.contacto;
+    const lineas = ['Hola Nico, soy ' + c.nombre + ' de ' + c.negocio + ' (' + c.ciudad + '). Completé el formulario de ZigoDev:'];
+    if (S.nicho !== 'otro') lineas.push('• Busca: ' + n.nombre);
+    n.preguntas.forEach(p => { if (S.textos[p.id]) lineas.push('• ' + p.corto + ': ' + S.textos[p.id]); });
+    if (c.presencia) lineas.push('• Web / Instagram: ' + c.presencia);
+    lineas.push('Ref. ' + S.id);
+    return lineas.join('\n');
+  }
+
+  function vistaFinal() {
+    const texto = mensajeWhatsApp();
+    const listo = el('p', { class: 'listo', hidden: !S.fueAWhatsApp, text: '¡Listo! Si ya lo enviaste, Nico te responde por ahí.' });
+    const etiqueta = el('span', { text: S.fueAWhatsApp ? 'Abrir WhatsApp de nuevo' : 'Enviar por WhatsApp' });
+    const href = 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(texto);
+    const alHacerClick = () => {
+      if (!S.enviados.lead) { S.enviados.lead = true; pixel('track', 'Lead', datosPixel(), S.id); }
+      S.fueAWhatsApp = true;
+      enviar('whatsapp', { beacon: true });
+      setTimeout(() => { listo.hidden = false; etiqueta.textContent = 'Abrir WhatsApp de nuevo'; }, 400);
+    };
+    const boton = el('a', { class: 'btn wa', id: 'b-whatsapp', href: href, target: '_blank', rel: 'noopener', onclick: alHacerClick }, [etiqueta, flecha()]);
+    const numero = CONFIG.whatsappVisible || (CONFIG.whatsapp ? '+' + CONFIG.whatsapp : '');
+    return el('div', { class: 'entra' }, [
+      el('span', { class: 'paso', text: 'Último paso' }),
+      tituloConAcento(['Mandale', 'el mensaje a Nico']),
+      el('p', { class: 'bajada', text: 'Tocá el botón: se abre WhatsApp con tus respuestas ya escritas. Solo tenés que enviarlo.' }),
+      boton,
+      listo,
+      el('div', { class: 'burbuja-cab' }, [
+        el('span', { class: 'paso', style: 'margin:0', text: 'Esto es lo que se manda' }),
+        el('button', { class: 'link', type: 'button', text: 'Corregir', onclick: () => { S.paso = 'p0'; render(true); } })
+      ]),
+      el('div', { class: 'burbuja', text: texto }),
+      numero ? el('p', { class: 'nota' }, ['¿No se abrió WhatsApp? Escribile a Nico al ', el('a', { href: href, target: '_blank', rel: 'noopener', onclick: alHacerClick }, [el('b', { text: numero })]), ' y pasale la referencia ', el('b', { text: S.id }), '.']) : null
+    ]);
+  }
+
+  /* ═══ RENDER ═══ */
+  function render(enfocar) {
+    if (S.paso !== 'rubro' && !nicho()) S.paso = 'rubro';
+    let vista;
+    if (S.paso === 'rubro') vista = vistaRubro();
+    else if (/^p\d$/.test(S.paso)) vista = vistaPregunta(Math.min(Number(S.paso.slice(1)), nicho().preguntas.length - 1));
+    else if (S.paso === 'datos') vista = vistaDatos();
+    else vista = (S.contacto.nombre ? vistaFinal() : (S.paso = 'datos', vistaDatos()));
+    app.innerHTML = '';
+    app.appendChild(vista);
+    progreso();
+    pintarNicho();
+    guardarEstado();
+    if (enfocar) acomodar();
+  }
+
+  function acomodar() {
+    const tope = ($('.barra-top') || { offsetHeight: 0 }).offsetHeight + 64;
+    const r = tarjeta.getBoundingClientRect();
+    if (r.top < tope - 50 || r.top > window.innerHeight * 0.45) {
+      window.scrollTo({ top: window.scrollY + r.top - tope, behavior: reducido ? 'auto' : 'smooth' });
+    }
+    const f = app.querySelector('[data-foco]');
+    if (f) { try { f.focus({ preventScroll: true }); } catch (e) { f.focus(); } }
+  }
+
+  function progreso() {
+    const total = nicho() ? nicho().preguntas.length : 6;
+    let hechos = 0;
+    if (/^p\d$/.test(S.paso)) hechos = Number(S.paso.slice(1));
+    else if (S.paso === 'datos') hechos = total;
+    else if (S.paso === 'final') hechos = total + 1;
+    $('#progreso').style.width = Math.round((hechos / (total + 1)) * 100) + '%';
+  }
+
+  // Los textos de la página siguen al nicho: título, bajada, ejemplo, "es para vos si…".
+  function pintarNicho() {
+    const d = nicho() || GENERAL;
+    document.querySelectorAll('[data-txt]').forEach(e => {
+      const v = d[e.getAttribute('data-txt')];
+      if (typeof v === 'string' && e.textContent !== v) e.textContent = v;
+    });
+    const ul = $('#para-vos');
+    const firma = d.paraVos.join('|');
+    if (ul.getAttribute('data-firma') !== firma) {
+      ul.innerHTML = '';
+      d.paraVos.forEach(t => ul.appendChild(el('li', { text: t })));
+      ul.setAttribute('data-firma', firma);
+    }
+    document.title = d.h1a + ' ' + d.h1b + ' | ZigoDev';
+  }
+
+  let tarjetaVisible = true;
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(es => { tarjetaVisible = es[0].isIntersecting; }, { threshold: 0.3 }).observe(tarjeta);
+  }
+  document.addEventListener('keydown', e => {
+    if (e.metaKey || e.ctrlKey || e.altKey || !tarjetaVisible) return;
+    const a = document.activeElement;
+    if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return;
+    const letra = String(e.key || '').toUpperCase();
+    if (letra.length !== 1) return;
+    const b = app.querySelector('.op[data-letra="' + letra + '"]');
+    if (b) { e.preventDefault(); b.click(); }
+  });
+
+  const revelables = document.querySelectorAll('.revela');
+  if ('IntersectionObserver' in window && !reducido) {
+    const io = new IntersectionObserver(es => es.forEach(x => {
+      if (x.isIntersecting) { x.target.classList.add('visto'); io.unobserve(x.target); }
+    }), { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+    revelables.forEach(x => io.observe(x));
+  } else {
+    revelables.forEach(x => x.classList.add('visto'));
+  }
+
+  /* ═══ ARRANQUE ═══ */
+  if (!CONFIG.whatsapp) {
+    const d = $('#dev');
+    d.hidden = false;
+    d.textContent = 'Modo prueba: falta el número de WhatsApp en la CONFIGURACIÓN de crecer.html.';
+  }
+  iniciarPixel();
+  render(false);
+  ultimaFirma = S.paso + '|' + JSON.stringify(S.respuestas);
+})();
+</script>
 </body>
 </html>

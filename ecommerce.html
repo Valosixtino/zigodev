@@ -1,98 +1,21 @@
 <!doctype html>
 <html lang="es-AR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Sistema Escala Commerce | Evaluación de ventas online | ZigoDev</title>
-  <meta name="description" content="Evaluación de ventas online. Respondé seis preguntas y conversemos sobre una solución para tu negocio.">
-  <meta name="theme-color" content="#0a0a12">
-  <link rel="canonical" href="https://zigodev.com.ar/ecommerce.html">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://zigodev.com.ar/ecommerce.html">
-  <meta property="og:title" content="Sistema Escala Commerce | ZigoDev">
-  <meta property="og:description" content="Evaluación de ventas online. Empezá tu evaluación en seis preguntas.">
-  <meta property="og:image" content="https://zigodev.com.ar/favposta.png">
-  <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-  <link rel="stylesheet" href="css/crecer.css">
-  <link rel="stylesheet" href="css/verticales.css">
-  <script type="module" src="js/crecer.js"></script>
-  <!-- Meta Pixel -->
-  <script>
-    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
-    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
-    document,'script','https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', '935545036192507');
-    fbq('track', 'PageView');
-  </script>
-  <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=935545036192507&ev=PageView&noscript=1"></noscript>
-  <!-- Fin Meta Pixel -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ZigoDev</title>
+<script>
+  // Esta landing se unificó en crecer.html. Redirige conservando utm y fbclid de los anuncios.
+  (function () {
+    var q = location.search.replace(/^\?/, '');
+    var n = 'ecommerce';
+    var destino = 'crecer.html' + (n ? '?n=' + n + (q ? '&' + q : '') : (q ? '?' + q : '')) + location.hash;
+    location.replace(destino);
+  })();
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=crecer.html?n=ecommerce"></noscript>
+<link rel="canonical" href="https://zigodev.com.ar/crecer.html?n=ecommerce">
 </head>
-<body class="vertical-page" data-vertical="ecommerce" data-tracking-endpoint="https://script.google.com/macros/s/AKfycbylx7u_yHbBonfUc3KzUafjOzhQXhK9OZ1K_AOW5KSOpwGwU0xJ53PKPd45jCqZpb96/exec">
-  <a class="skip-link" href="#filtro">Ir a las preguntas</a>
-
-  <header class="campaign-header">
-    <div class="container header-inner">
-      <a class="brand" href="./" aria-label="ZigoDev, inicio">
-        <img src="img/favicon.svg" alt="" width="34" height="34">
-        <span>Zigo Dev</span>
-      </a>
-      <a class="pill" href="#filtro">Empezar <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
-    </div>
-  </header>
-
-  <main>
-    <section class="campaign-hero" aria-labelledby="hero-title">
-      <div class="container hero-layout">
-        <div class="hero-copy">
-          <p class="hero-eyebrow">Evaluación estratégica · ZigoDev</p>
-          <h1 id="hero-title">Sistema Escala <span>Commerce</span></h1>
-          <p class="hero-qualifier">Evaluación de ventas online</p>
-          <p class="hero-description">Veamos tu catálogo, tu forma de vender y lo que necesitás para que comprar sea más simple. Empezá con seis preguntas sobre tu tienda online.</p>
-          <p class="hero-meta">6 preguntas <span aria-hidden="true">·</span> 1 minuto <span aria-hidden="true">·</span> seguimos por WhatsApp</p>
-
-          <aside class="fit-panel" aria-labelledby="fit-title" style="margin-top: 28px">
-            <h2 id="fit-title">Es para vos si…</h2>
-            <ul id="fit-list">
-              <li>Tenés productos listos para vender</li>
-              <li>Querés ordenar la compra de punta a punta</li>
-              <li>Podés gestionar pedidos y entregas</li>
-            </ul>
-            <p>¿No cumplís todo? Completalo igual y lo vemos juntos.</p>
-          </aside>
-        </div>
-
-        <section class="questionnaire" id="filtro" aria-labelledby="form-title" tabindex="-1">
-          <div class="form-stamp" aria-hidden="true">
-            <span>ZigoDev</span>
-            <i class="fa-solid fa-arrow-down"></i>
-            <span>Escala</span>
-          </div>
-          <div class="form-card">
-            <header class="form-header">
-              <h2 id="form-title">Tu evaluación <span>empieza acá</span></h2>
-              <p class="tracking-note">Guardamos tus respuestas mientras avanzás, aunque no abras WhatsApp.</p>
-            </header>
-            <progress id="form-progress" value="0" max="7" aria-label="Progreso del formulario"></progress>
-            <div class="form-body" id="questionnaire">
-              <noscript>
-                <p>Activá JavaScript para completar el formulario o <a href="https://wa.me/5491178258076">escribinos por WhatsApp</a>.</p>
-              </noscript>
-            </div>
-          </div>
-        </section>
-      </div>
-    </section>
-  </main>
-
-  <footer class="container vertical-footer">
-    <p>© 2026 ZigoDev</p>
-    <p class="footer-credit">Hecho por <a href="https://zigodev.com.ar" target="_blank" rel="noopener noreferrer">zigodev</a></p>
-  </footer>
-</body>
+<body><p><a href="crecer.html?n=ecommerce">Seguir a ZigoDev</a></p></body>
 </html>

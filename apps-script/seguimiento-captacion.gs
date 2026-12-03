@@ -3,8 +3,33 @@ const TABS = {
   comercios: 'Comercios y servicios',
   sistemas: 'Sistemas para pymes',
   webs: 'Webs para pymes',
-  ecommerce: 'E-commerce'
+  ecommerce: 'E-commerce',
+  mercadolibre: 'Mercado Libre',
+  otro: 'Otros'
 };
+
+const HEADERS = ['ID', 'Creado', 'Actualizado', 'Estado', 'Respuestas', 'Nombre', 'Negocio', 'WhatsApp', 'Web / Instagram',
+  'Respuesta 1', 'Respuesta 2', 'Respuesta 3', 'Respuesta 4', 'Respuesta 5', 'Respuesta 6', 'WhatsApp abierto', 'Versión'];
+
+// Si la pestaña no existe (verticales nuevas de crecer.html), la crea con encabezados.
+function sheetFor_(vertical) {
+  const book = SpreadsheetApp.getActiveSpreadsheet();
+  let sheet = book.getSheetByName(TABS[vertical]);
+  if (!sheet) {
+    sheet = book.insertSheet(TABS[vertical]);
+    sheet.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]).setFontWeight('bold');
+    sheet.setFrozenRows(1);
+  }
+  return sheet;
+}
+
+// crecer.html manda el nombre corto de cada pregunta: así los encabezados siguen el orden real.
+function syncLabels_(sheet, labels) {
+  if (!Array.isArray(labels) || labels.length !== 6) return;
+  const clean = labels.map(label => safeCell_(label));
+  const range = sheet.getRange(1, 10, 1, 6);
+  if (range.getValues()[0].join('|') !== clean.join('|')) range.setValues([clean]);
+}
 
 function doPost(event) {
   const lock = LockService.getScriptLock();
@@ -15,7 +40,8 @@ function doPost(event) {
     if (!Array.isArray(data.answers) || data.answers.length < 1) throw new Error('Sin respuestas');
 
     lock.waitLock(10000);
-    const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(TABS[data.vertical]);
+    const sheet = sheetFor_(data.vertical);
+    syncLabels_(sheet, data.labels);
     const lastRow = sheet.getLastRow();
     const match = lastRow > 1
       ? sheet.getRange(2, 1, lastRow - 1, 1).createTextFinder(data.id).matchEntireCell(true).findNext()
