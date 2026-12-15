@@ -757,6 +757,32 @@
     return d;
   }
 
+  /* ═══ SEMÁFORO (15/12/2026) ═══
+     Puntaje sobre 100: inversión hasta 35, quién decide hasta 25, cuándo arranca hasta 20
+     y una pregunta del rubro hasta 20. Rojo 0 a 45, amarillo 46 a 79, verde 80 a 100.
+     Lead sale desde 70; el amarillo bajo manda solo Lead_Tibio y el rojo Lead_NoCalifica. */
+  const PUNTOS_RUBRO = {
+    sistemas: { id: 'equipo', puntos: [8, 15, 20, 20] },
+    inmobiliarias: { id: 'hoy', puntos: [20, 15, 15, 12, 8] },
+    webs: { id: 'contenido', puntos: [20, 15, 10] },
+    ecommerce: { id: 'hoy', puntos: [18, 15, 15, 20, 5] },
+    mercadolibre: { id: 'catalogo', puntos: [8, 15, 20] },
+    otro: { id: 'equipo', puntos: [8, 15, 20] }
+  };
+  function puntosDe(id, tabla) {
+    const r = S.respuestas[id] || '';
+    if (!/^op\d+$/.test(r)) return 0;
+    const i = Number(r.slice(2));
+    return i < tabla.length ? tabla[i] : 0;
+  }
+  function puntaje() {
+    let total = puntosDe('inversion', [5, 25, 35, 12]) + puntosDe('rol', [25, 20, 10]) + puntosDe('plazo', [20, 14, 4]);
+    const rubro = PUNTOS_RUBRO[S.nicho];
+    if (rubro) total += puntosDe(rubro.id, rubro.puntos);
+    return total;
+  }
+  function colorSemaforo(p) { return p >= 80 ? 'verde' : p >= 46 ? 'amarillo' : 'rojo'; }
+
   /* ═══ PANTALLAS DEL FILTRO ═══ */
   function el(tag, props, hijos) {
     const e = document.createElement(tag);
@@ -930,13 +956,15 @@
       enviar('contacto', { reintentos: 2 });
       if (!S.enviados.registro) {
         S.enviados.registro = true;
-        // Igual que la landing de Mentes Modernas: el Lead es el formulario completo.
-        pixel('track', 'Lead', datosPixel(), 'Lead-' + S.id);
-        pixel('track', 'CompleteRegistration', datosPixel());
-        const t = S.textos;
-        const decide = /^(Sí, es|Soy socio)/.test(t.rol || '');
-        const invierte = !!t.inversion && !/^Hasta/.test(t.inversion) && t.inversion !== ORIENTAR;
-        if (decide && invierte) pixel('trackCustom', 'LeadCalificado', datosPixel(), 'LeadCalificado-' + S.id);
+        // Semáforo: Lead solo desde 70 puntos. CompleteRegistration sigue saliendo con todo formulario completo.
+        const puntos = puntaje();
+        const color = colorSemaforo(puntos);
+        const datos = Object.assign(datosPixel(), { semaforo: color, puntaje: puntos });
+        if (puntos >= 70) pixel('track', 'Lead', datos, 'Lead-' + S.id);
+        pixel('track', 'CompleteRegistration', datos);
+        if (color === 'verde') pixel('trackCustom', 'LeadCalificado', datos, 'LeadCalificado-' + S.id);
+        else if (color === 'amarillo') pixel('trackCustom', 'Lead_Tibio', datos, 'Lead_Tibio-' + S.id);
+        else pixel('trackCustom', 'Lead_NoCalifica', datos, 'Lead_NoCalifica-' + S.id);
       }
       render(true);
     }
