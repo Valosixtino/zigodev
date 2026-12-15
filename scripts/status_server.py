@@ -3,10 +3,37 @@
 
 import json
 import os
+import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
 from urllib.parse import urlsplit
 
 from check_project_status import check_all
+
+STATUS_FILE = Path(__file__).resolve().parents[1] / "data/project-status.json"
+status_lock = threading.Lock()
+status_snapshot = json.loads(STATUS_FILE.read_text(encoding="utf-8"))
+checking = False
+
+
+def refresh_status():
+    global status_snapshot, checking
+    try:
+        fresh = check_all()
+        with status_lock:
+            status_snapshot = fresh
+    finally:
+        with status_lock:
+            checking = False
+
+
+def current_status(start_check=False):
+    global checking
+    with status_lock:
+        if start_check and not checking:
+            checking = True
+            threading.Thread(target=refresh_status, daemon=True).start()
+        return {**status_snapshot, "checking": checking}
 
 ALLOWED_ORIGINS = {
     "https://zigodev.com.ar",
@@ -21,11 +48,9 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/health":
             payload = {"ok": True}
         elif path == "/api/project-status":
-            try:
-                payload = check_all()
-            except Exception:
-                self.send_error(500, "No se pudo comprobar el portfolio")
-                return
+            payload = current_status(start_check=True)
+        elif path == "/api/project-status/result":
+            payload = current_status()
         else:
             self.send_error(404)
             return

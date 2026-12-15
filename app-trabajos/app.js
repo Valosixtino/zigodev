@@ -127,24 +127,47 @@ function applyStatuses(data) {
 }
 
 async function loadStatuses() {
+  let hasSnapshot = false;
   try {
     const saved = await fetch("../data/project-status.json", { cache: "no-store" });
-    if (saved.ok) applyStatuses(await saved.json());
+    if (saved.ok) {
+      applyStatuses(await saved.json());
+      hasSnapshot = true;
+      statusReady = true;
+      updateMessage();
+    }
   } catch {
     // Continue with the live check.
   }
 
   try {
-    const live = await fetch("https://zigodev-status.onrender.com/api/project-status", { cache: "no-store" });
+    const endpoint = "https://zigodev-status.onrender.com/api/project-status";
+    const live = await fetch(endpoint, { cache: "no-store" });
     if (!live.ok) throw new Error("No se pudo comprobar el estado");
-    applyStatuses(await live.json());
+    let result = await live.json();
+    applyStatuses(result);
     statusReady = true;
+    updateMessage();
+    let polls = 0;
+    while (result.checking && polls < 24) {
+      elements.availability.textContent = "Actualizando disponibilidad… Los dominios caídos con preview se pueden compartir por Render.";
+      await new Promise((resolve) => window.setTimeout(resolve, 5000));
+      const response = await fetch(`${endpoint}/result`, { cache: "no-store" });
+      if (!response.ok) throw new Error("No se pudo completar el chequeo");
+      result = await response.json();
+      applyStatuses(result);
+      polls += 1;
+    }
     const unavailableCount = PROJECTS.filter((project) => projectStatuses[project.id]?.state === "issue").length;
-    elements.availability.textContent = unavailableCount
-      ? `${unavailableCount} dominios requieren revisión. Los que tienen preview se pueden compartir por Render.`
-      : "Comprobación actualizada de los trabajos con seguimiento de disponibilidad.";
+    elements.availability.textContent = result.checking
+      ? "La revisión sigue en curso. Se muestra el último estado disponible."
+      : unavailableCount
+        ? `${unavailableCount} dominios requieren revisión. Los que tienen preview se pueden compartir por Render.`
+        : "Disponibilidad actualizada.";
   } catch {
-    elements.availability.textContent = "No se pudo completar la comprobación actual. Volvé a cargar la página antes de compartir.";
+    elements.availability.textContent = hasSnapshot
+      ? "No se pudo actualizar ahora. Se muestra el último estado disponible."
+      : "No se pudo comprobar la disponibilidad. Volvé a cargar la página antes de compartir.";
   }
   updateMessage();
 }
