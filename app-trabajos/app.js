@@ -134,6 +134,7 @@ async function loadStatuses() {
       applyStatuses(await saved.json());
       hasSnapshot = true;
       statusReady = true;
+      elements.availability.textContent = "Mostrando último estado disponible; iniciando una revisión nueva…";
       updateMessage();
     }
   } catch {
