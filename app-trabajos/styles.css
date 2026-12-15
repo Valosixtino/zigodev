@@ -376,6 +376,23 @@ main {
   cursor: pointer;
   transition: background 180ms ease, color 180ms ease;
 }
+.project-links { display: inline-flex; align-items: center; gap: 0.2rem; }
+.project-preview-link {
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 0.35rem;
+  border: 1px solid #64bddb;
+  border-radius: 5px;
+  color: #b4ebfc;
+  background: #183a48;
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.project-preview-link:hover { color: #10242e; background: #8bd5ee; }
+.project-preview-link:focus-visible, .project-open-link:focus-visible { outline: 2px solid #8bd5ee; outline-offset: 2px; }
 
 .project-open-link:hover {
   background: var(--green);
@@ -423,6 +440,9 @@ main {
   background: #292c29;
 }
 .project-option.is-unavailable .project-choice { cursor: not-allowed; }
+.project-option.is-unavailable.has-preview .project-choice { cursor: pointer; }
+.project-option.is-unavailable.has-preview.is-selected { background: #314138; }
+.project-option.is-unavailable.has-preview .custom-check { opacity: 1; }
 .project-option.is-unavailable .project-name {
   color: #a1a49e;
 }

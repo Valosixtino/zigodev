@@ -34,21 +34,21 @@ const PROJECTS = [
   { id: 35, name: "Brumma", detail: "Tienda online de espumas saborizadas, jarabes y kits para bebidas.", category: "E-commerce", url: "https://brumma.ar" },
   { id: 34, name: "Armentia Propiedades", detail: "Landing inmobiliaria con buscador y panel de administración.", category: "Plataforma", url: "https://armentiapropiedades.com" },
   { id: 33, name: "VIALCO", detail: "Sitio institucional para administración profesional de consorcios.", category: "Institucional", url: "https://vialco.site/" },
-  { id: 32, name: "Scorpions", detail: "Tienda online industrial desarrollada desde cero.", category: "E-commerce", url: "https://scorpions-indu.com" },
+  { id: 32, name: "Scorpions", detail: "Tienda online de indumentaria masculina desarrollada desde cero.", category: "E-commerce", url: "https://scorpions-indu.com", previewUrl: "https://scorpions-preview.onrender.com" },
   { id: 31, name: "MG Seguridad", detail: "Sitio institucional para servicios de seguridad y control.", category: "Institucional", url: "https://mg-seguridad.onrender.com", hosting: "render" },
-  { id: 30, name: "KOS Limpieza", detail: "Sitio institucional de mantenimiento y limpieza profesional.", category: "Institucional", url: "https://koslimpieza.com.ar" },
-  { id: 29, name: "NetSalud Natural", detail: "Tienda online en Shopify para productos de salud natural.", category: "E-commerce", url: "https://netsaludnatural.com.ar" },
+  { id: 30, name: "KOS Limpieza", detail: "Sitio institucional de mantenimiento y limpieza profesional.", category: "Institucional", url: "https://koslimpieza.com.ar", previewUrl: "https://kos-limpieza.onrender.com" },
+  { id: 29, name: "NetSalud Natural", detail: "Tienda online en Shopify para productos de salud natural.", category: "E-commerce", url: "https://netsaludnatural.com.ar", previewUrl: "https://netsal-preview.onrender.com" },
   { id: 28, name: "EXVER Fachadas", detail: "Sitio institucional de mantenimiento y trabajos en altura.", category: "Institucional", url: "https://exverfachadas.com.ar/" },
   { id: 27, name: "Buenos Aires Refrigeración", detail: "Landing para servicio técnico de refrigeración con turnos online.", category: "Landing", url: "https://refrigeravilndigital.site" },
   { id: 26, name: "Suriosidd", detail: "Landing institucional con chatbot integrado.", category: "Landing", url: "https://suriosidd.com" },
   { id: 25, name: "Andrea Alkalay", detail: "Portfolio web para artista visual.", category: "Landing", url: "https://andrealkalay.com" },
-  { id: 24, name: "Pacha Purum", detail: "Tienda online de láminas vegetales desarrollada desde cero.", category: "E-commerce", url: "https://pachapurum.com" },
+  { id: 24, name: "Pacha Purum", detail: "Tienda online de láminas vegetales desarrollada desde cero.", category: "E-commerce", url: "https://pachapurum.com", previewUrl: "https://pacha-purum-preview.onrender.com" },
   { id: 23, name: "Renovables Pro", detail: "Sitio institucional de ingeniería y soluciones de energía solar.", category: "Institucional", url: "https://renovablespro.com.ar" },
   { id: 19, name: "Kadima Salud", detail: "Sitio institucional para consultoría en salud.", category: "Institucional", url: "https://kadimasalud.com.ar" },
   { id: 20, name: "Cultura Animal", detail: "Tienda de cursos de peluquería canina.", category: "E-commerce", url: "http://culturaanimal.com.ar" },
   { id: 21, name: "Metal Santiago", detail: "E-commerce de ferretería y construcción.", category: "E-commerce", url: "https://ferreteriametalsantiago.com" },
   { id: 22, name: "Voyage Turismo", detail: "Plataforma de viajes, paquetes y experiencias.", category: "Plataforma", url: "https://voyage-turismo.onrender.com", hosting: "render" },
-  { id: 0, name: "AutoZona", detail: "Clasificados de autos con publicaciones y contacto directo.", category: "Plataforma", url: "https://autozonaclasificados.com" },
+  { id: 0, name: "AutoZona", detail: "Clasificados de autos con publicaciones y contacto directo.", category: "Plataforma", url: "https://autozonaclasificados.com", previewUrl: "https://autozona-client-preview.onrender.com" },
   { id: 1, name: "BLAK", detail: "Presupuestador, reservas y panel de gestión.", category: "Plataforma", url: "https://blak.com.ar" },
   { id: 2, name: "BDSC Hockey", detail: "Gestión de equipos, horarios y recursos deportivos.", category: "Plataforma", url: "https://coordinacionhockey.com.ar" },
   { id: 3, name: "CETRIP", detail: "Sitio institucional con panel autoadministrable.", category: "Plataforma", url: "https://cetrip.com.ar" },
@@ -56,7 +56,7 @@ const PROJECTS = [
   { id: 6, name: "Seguros Timbúes", detail: "Cotizador de seguros y panel de administración.", category: "Plataforma", url: "https://segurostimbues.com" },
   { id: 7, name: "PASAlert", detail: "Sistema de gestión de pólizas para brokers.", category: "Plataforma", url: "https://pasalert.com/dashboard" },
   { id: 8, name: "Professionals at Home", detail: "Portal de empleo y reclutamiento online.", category: "Plataforma", url: "https://professionalsathome.com" },
-  { id: 9, name: "Viandas Chaneton", detail: "Catálogo de viandas con menú y panel de gestión.", category: "Plataforma", url: "https://viandaschaneton.com.ar" },
+  { id: 9, name: "Viandas Chaneton", detail: "Catálogo de viandas con menú y panel de gestión.", category: "Plataforma", url: "https://viandaschaneton.com.ar", previewUrl: "https://viandas-chaneton-preview.onrender.com" },
   { id: 10, name: "GONELAKE", detail: "Tienda online para marca de ropa.", category: "E-commerce", url: "https://gonelake.vercel.app" },
   { id: 11, name: "Inesina Solar", detail: "E-commerce de energía solar en WordPress.", category: "E-commerce", url: "https://inesinasolar.com" },
   { id: 15, name: "G&G Apartments", detail: "Landing de alquiler turístico con reservas.", category: "Landing", url: "https://ggapartments.com.ar" },
@@ -70,11 +70,11 @@ const RUBRO_IDS = {
   "Seguros": [6, 7, 16],
   "Gastronomía": [63, 35, 9],
   "Salud y bienestar": [41, 37, 29, 19, 3],
-  "Moda": [67, 51, 44, 10],
+  "Moda": [67, 51, 44, 10, 32],
   "Automotor": [0, 38],
   "Turismo": [22, 15],
   "Educación": [64, 52, 20, 3],
-  "Industria": [68, 66, 65, 62, 61, 57, 50, 43, 42, 32, 28, 23, 21, 17, 18, 11],
+  "Industria": [68, 66, 65, 62, 61, 57, 50, 43, 42, 28, 23, 21, 17, 18, 11],
   "Servicios": [60, 31, 30, 27, 1, 33, 28, 65, 8, 47, 49, 55],
   "Tecnología": [39, 40, 59, 53, 47, 49, 7, 8, 2, 0, 26],
   "Arte y cultura": [48, 25, 24, 36, 54, 56, 45, 64],
@@ -116,7 +116,7 @@ let toastTimer;
 
 function applyStatuses(data) {
   projectStatuses = data.projects || {};
-  const unavailableIds = new Set(PROJECTS.filter((project) => projectStatuses[project.id]?.state === "issue").map((project) => project.id));
+  const unavailableIds = new Set(PROJECTS.filter((project) => projectStatuses[project.id]?.state === "issue" && !project.previewUrl).map((project) => project.id));
   let selectionChanged = false;
   unavailableIds.forEach((id) => {
     if (selectedIds.delete(id)) selectionChanged = true;
@@ -141,7 +141,7 @@ async function loadStatuses() {
     statusReady = true;
     const unavailableCount = PROJECTS.filter((project) => projectStatuses[project.id]?.state === "issue").length;
     elements.availability.textContent = unavailableCount
-      ? `${unavailableCount} sitios requieren revisión y están deshabilitados para compartir.`
+      ? `${unavailableCount} dominios requieren revisión. Los que tienen preview se pueden compartir por Render.`
       : "Comprobación actualizada de los trabajos con seguimiento de disponibilidad.";
   } catch {
     elements.availability.textContent = "No se pudo completar la comprobación actual. Volvé a cargar la página antes de compartir.";
@@ -193,10 +193,11 @@ function renderProjects() {
     .map((project, index) => {
       const checked = selectedIds.has(project.id);
       const unavailable = projectStatuses[project.id]?.state === "issue";
+      const shareable = !unavailable || Boolean(project.previewUrl);
       return `
-        <div class="project-option${checked ? " is-selected" : ""}${unavailable ? " is-unavailable" : ""}${project.hosting === "render" ? " is-render" : ""}" style="animation-delay:${Math.min(index * 25, 250)}ms">
+        <div class="project-option${checked ? " is-selected" : ""}${unavailable ? " is-unavailable" : ""}${unavailable && shareable ? " has-preview" : ""}${project.hosting === "render" ? " is-render" : ""}" style="animation-delay:${Math.min(index * 25, 250)}ms">
           <label class="project-choice">
-            <input type="checkbox" value="${project.id}" ${checked ? "checked" : ""} ${unavailable ? "disabled" : ""} />
+            <input type="checkbox" value="${project.id}" ${checked ? "checked" : ""} ${shareable ? "" : "disabled"} />
             <span class="custom-check" aria-hidden="true">
               <svg viewBox="0 0 20 20"><path d="m4 10 4 4 8-9" /></svg>
             </span>
@@ -204,26 +205,32 @@ function renderProjects() {
               <span class="project-name" title="${project.name}">${project.name}</span>
               <span class="project-detail">${project.detail}</span>
               ${project.hosting === "render" ? '<span class="project-hosting" title="Alojado en Render, sin dominio propio">Render</span>' : ""}
-              ${unavailable ? '<span class="project-warning">Revisar</span>' : ""}
+              ${unavailable ? '<span class="project-warning">Dominio caído</span>' : ""}
             </span>
           </label>
-          <a class="project-open-link" href="${project.url}" target="_blank" rel="noopener noreferrer" aria-label="Abrir ${project.name} en otra pestaña" title="Abrir sitio">
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M13 5h6v6M19 5l-9 9M19 13v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5" /></svg>
-          </a>
+          <span class="project-links">
+            ${unavailable && project.previewUrl ? `<a class="project-preview-link" href="${project.previewUrl}" target="_blank" rel="noopener noreferrer" aria-label="Abrir preview de ${project.name} en Render" title="Abrir preview en Render">Preview</a>` : ""}
+            <a class="project-open-link" href="${project.url}" target="_blank" rel="noopener noreferrer" aria-label="Abrir ${project.name} en otra pestaña" title="Abrir dominio original">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M13 5h6v6M19 5l-9 9M19 13v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5" /></svg>
+            </a>
+          </span>
         </div>`;
     })
     .join("");
 }
 
 function selectedProjects() {
-  return PROJECTS.filter((project) => selectedIds.has(project.id) && projectStatuses[project.id]?.state !== "issue");
+  return PROJECTS.filter((project) => selectedIds.has(project.id) && (projectStatuses[project.id]?.state !== "issue" || project.previewUrl));
 }
 
 function buildMessage() {
   const projects = selectedProjects();
   if (!projects.length) return "";
 
-  const items = projects.map((project) => `• *${project.name}* — ${project.detail}\n${project.url}`);
+  const items = projects.map((project) => {
+    const viaPreview = projectStatuses[project.id]?.state === "issue" && project.previewUrl;
+    return `• *${project.name}* — ${project.detail}${viaPreview ? " (vista previa en Render)" : ""}\n${viaPreview ? project.previewUrl : project.url}`;
+  });
   return `${items.join("\n")}\n\nMás en zigodev.com.ar`;
 }
 
