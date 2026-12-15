@@ -25,7 +25,7 @@ def check(project):
             headers={"User-Agent": "Mozilla/5.0 (compatible; ZigoDevPortfolioCheck/1.0)"},
         )
         try:
-            with urllib.request.urlopen(request, timeout=20) as response:
+            with urllib.request.urlopen(request, timeout=7) as response:
                 # A small HTML response is enough; no assets or personal data are read.
                 content_type = response.headers.get("Content-Type", "").lower()
                 state = "online" if "text/html" in content_type else "issue"
@@ -34,7 +34,7 @@ def check(project):
         if state == "online":
             break
         if attempt == 0:
-            time.sleep(2)
+            time.sleep(1)
     return project_id, {"state": state}
 
 
@@ -49,7 +49,7 @@ def check_all():
     projects = PROJECT_RE.findall(SOURCE.read_text(encoding="utf-8"))
     if not projects:
         raise SystemExit("No se encontraron proyectos en js/trabajos.js")
-    with concurrent.futures.ThreadPoolExecutor(max_workers=10) as executor:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=64) as executor:
         statuses = dict(executor.map(check, projects))
     result = {
         "checkedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
