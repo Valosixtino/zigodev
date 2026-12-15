@@ -11,9 +11,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / "js/trabajos.js"
+SOURCE = ROOT / "app-trabajos/app.js"
 OUTPUT = ROOT / "data/project-status.json"
-PROJECT_RE = re.compile(r"\{\s*id:\s*(\d+),\s*title:\s*'[^']*',[\s\S]*?url:\s*'([^']*)'")
+PROJECT_RE = re.compile(r'\{\s*id:\s*(\d+),\s*name:\s*"[^"]*"[^{}]*?\burl:\s*"([^"]+)"')
 
 
 def check(project):
@@ -48,7 +48,7 @@ def main():
 def check_all():
     projects = PROJECT_RE.findall(SOURCE.read_text(encoding="utf-8"))
     if not projects:
-        raise SystemExit("No se encontraron proyectos en js/trabajos.js")
+        raise SystemExit("No se encontraron proyectos en app-trabajos/app.js")
     with concurrent.futures.ThreadPoolExecutor(max_workers=64) as executor:
         statuses = dict(executor.map(check, projects))
     result = {
