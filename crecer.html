@@ -712,10 +712,19 @@
       contact: { nombre: S.contacto.nombre || '', negocio: S.contacto.negocio || '', whatsapp: S.contacto.whatsapp || '', presencia: S.contacto.presencia || '', ciudad: S.contacto.ciudad || '' },
       openedWhatsApp: !!S.fueAWhatsApp, evento: evento, paso: pasoLegible(), hp: S.hp || '',
       origen: 'crecer.html', utm: S.utm, pagina: location.href.slice(0, 300),
-      semaforo: sem ? sem.color : '', puntaje: sem ? sem.puntos : ''
+      semaforo: sem ? sem.color : '', puntaje: sem ? sem.puntos : '',
+      // Para la API de conversiones (17/12/2026): Meta pide el navegador en los eventos de sitio web,
+      // y las cookies del píxel ayudan a reconocer a la persona y a no contar el evento dos veces.
+      meta: { fbp: cookie('_fbp'), fbc: cookie('_fbc') || S.fbc || '', ua: navigator.userAgent.slice(0, 400) }
     };
   }
   let ultimaFirma = '';
+  function cookie(nombre) {
+    const m = document.cookie.match(new RegExp('(?:^|; )' + nombre + '=([^;]*)'));
+    return m ? decodeURIComponent(m[1]).slice(0, 300) : '';
+  }
+  // Si llegó desde un anuncio, guarda el identificador del clic por si el píxel no crea la cookie _fbc.
+  if (!S.fbc && params.get('fbclid')) { S.fbc = 'fb.1.' + Date.now() + '.' + params.get('fbclid').slice(0, 250); guardarEstado(); }
   function enviar(evento, op) {
     op = op || {};
     ultimaFirma = S.paso + '|' + JSON.stringify(S.respuestas);
