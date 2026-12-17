@@ -703,6 +703,7 @@
   }
   function payload(evento) {
     const n = nicho();
+    const sem = semaforoActual();
     S.version = (S.version || 0) + 1;
     return {
       vertical: S.nicho || 'sin-elegir', id: S.id, version: S.version, stage: etapa(),
@@ -710,7 +711,8 @@
       labels: n ? n.preguntas.map(p => p.corto) : [],
       contact: { nombre: S.contacto.nombre || '', negocio: S.contacto.negocio || '', whatsapp: S.contacto.whatsapp || '', presencia: S.contacto.presencia || '', ciudad: S.contacto.ciudad || '' },
       openedWhatsApp: !!S.fueAWhatsApp, evento: evento, paso: pasoLegible(), hp: S.hp || '',
-      origen: 'crecer.html', utm: S.utm, pagina: location.href.slice(0, 300)
+      origen: 'crecer.html', utm: S.utm, pagina: location.href.slice(0, 300),
+      semaforo: sem ? sem.color : '', puntaje: sem ? sem.puntos : ''
     };
   }
   let ultimaFirma = '';
@@ -760,7 +762,8 @@
   /* ═══ SEMÁFORO (15/12/2026) ═══
      Puntaje sobre 100: inversión hasta 35, quién decide hasta 25, cuándo arranca hasta 20
      y una pregunta del rubro hasta 20. Rojo 0 a 45, amarillo 46 a 79, verde 80 a 100.
-     Lead sale desde 70; el amarillo bajo manda solo Lead_Tibio y el rojo Lead_NoCalifica. */
+     Lead sale con verde y amarillo, igual que en Kiwi (17/12/2026): el amarillo suma Lead_Tibio
+     y el rojo manda solo Lead_NoCalifica. El color y el puntaje también van a la planilla. */
   const PUNTOS_RUBRO = {
     sistemas: { id: 'equipo', puntos: [8, 15, 20, 20] },
     inmobiliarias: { id: 'hoy', puntos: [20, 15, 15, 12, 8] },
@@ -782,6 +785,13 @@
     return total;
   }
   function colorSemaforo(p) { return p >= 80 ? 'verde' : p >= 46 ? 'amarillo' : 'rojo'; }
+  // Para la planilla: solo hay color cuando ya respondió todas las preguntas del rubro.
+  function semaforoActual() {
+    const n = nicho();
+    if (!n || !n.preguntas.every(p => S.respuestas[p.id])) return null;
+    const puntos = puntaje();
+    return { color: colorSemaforo(puntos), puntos: puntos };
+  }
 
   /* ═══ PANTALLAS DEL FILTRO ═══ */
   function el(tag, props, hijos) {
@@ -956,11 +966,12 @@
       enviar('contacto', { reintentos: 2 });
       if (!S.enviados.registro) {
         S.enviados.registro = true;
-        // Semáforo: Lead solo desde 70 puntos. CompleteRegistration sigue saliendo con todo formulario completo.
+        // Semáforo: Lead con verde y amarillo (como en Kiwi); el rojo no manda Lead.
+        // CompleteRegistration sigue saliendo con todo formulario completo.
         const puntos = puntaje();
         const color = colorSemaforo(puntos);
         const datos = Object.assign(datosPixel(), { semaforo: color, puntaje: puntos });
-        if (puntos >= 70) pixel('track', 'Lead', datos, 'Lead-' + S.id);
+        if (color !== 'rojo') pixel('track', 'Lead', datos, 'Lead-' + S.id);
         pixel('track', 'CompleteRegistration', datos);
         if (color === 'verde') pixel('trackCustom', 'LeadCalificado', datos, 'LeadCalificado-' + S.id);
         else if (color === 'amarillo') pixel('trackCustom', 'Lead_Tibio', datos, 'Lead_Tibio-' + S.id);
