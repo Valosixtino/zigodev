@@ -518,13 +518,14 @@
   /* ═══ PREGUNTAS Y TEXTOS POR NICHO ═══
      La inversión va en la pregunta 4 (antes era la 6 y ahí se caían todos) y siempre tiene
      una salida sin compromiso. Las dos últimas son fáciles para que el que llegó, termine. */
-  const ORIENTAR = 'Prefiero que Nico me oriente';
+  // 18/12/2026: mismos rangos que la landing de Mentes Modernas (pedido de Valo).
+  const ORIENTAR = 'Todavía no lo sé';
   const inversion = rangos => ({
     id: 'inversion', corto: 'Inversión', titulo: '¿Qué inversión tenés en mente para este proyecto?',
-    ayuda: 'Un estimado alcanza. Si no lo tenés claro, elegí la última y lo vemos en la charla.',
+    ayuda: 'Es para orientarnos. Elijas lo que elijas, seguimos la charla por WhatsApp.',
     opciones: rangos.concat([ORIENTAR])
   });
-  const RANGO_WEB = ['Hasta USD 1.000', 'Entre USD 1.000 y 3.000', 'Más de USD 3.000'];
+  const RANGO_WEB = ['Menos de USD 600', 'Entre USD 600 y 1.200', 'Más de USD 1.200'];
   const RANGO_TIENDA = ['Hasta USD 2.000', 'Entre USD 2.000 y 5.000', 'Más de USD 5.000'];
   const rol = (titulo, si) => ({ id: 'rol', corto: 'Rol', titulo: titulo, opciones: [si || 'Sí, es mío', 'Soy socio/a', 'Trabajo ahí y participo de la decisión'] });
   const plazo = { id: 'plazo', corto: 'Cuándo', titulo: '¿Cuándo te gustaría arrancar?', opciones: ['Lo antes posible', 'En 1 a 3 meses', 'Estoy viendo opciones'] };
@@ -639,7 +640,7 @@
   const LETRAS = 'ABCDEFGH';
 
   /* ═══ ESTADO (sobrevive a recargas en la misma pestaña) ═══ */
-  const CLAVE_ESTADO = 'zigodev-landing-v2';
+  const CLAVE_ESTADO = 'zigodev-landing-v3';
   const params = new URLSearchParams(location.search);
   const esNicho = k => typeof k === 'string' && Object.prototype.hasOwnProperty.call(NICHOS, k);
   const pedido = (params.get('n') || '').toLowerCase();
@@ -667,7 +668,7 @@
     return {
       id: nuevoId(), nicho: nicheUrl, desdeUrl: !!nicheUrl, paso: nicheUrl ? 'p0' : 'rubro',
       respuestas: {}, textos: {}, hp: '', version: 0,
-      contacto: { nombre: '', negocio: '', ciudad: '', whatsapp: '', presencia: '' },
+      contacto: { nombre: '', email: '', whatsapp: '' },
       utm: origen(), enviados: {}, fueAWhatsApp: false
     };
   }
@@ -709,7 +710,9 @@
       vertical: S.nicho || 'sin-elegir', id: S.id, version: S.version, stage: etapa(),
       answers: n ? n.preguntas.map(p => S.textos[p.id] || '') : [],
       labels: n ? n.preguntas.map(p => p.corto) : [],
-      contact: { nombre: S.contacto.nombre || '', negocio: S.contacto.negocio || '', whatsapp: S.contacto.whatsapp || '', presencia: S.contacto.presencia || '', ciudad: S.contacto.ciudad || '' },
+      // 18/12/2026: el formulario pide solo nombre, mail y WhatsApp. El script de la planilla escribe
+      // "presencia" en la columna I, así que el mail va ahí (y también como "email" por si el script lo lee).
+      contact: { nombre: S.contacto.nombre || '', negocio: '', whatsapp: S.contacto.whatsapp || '', presencia: S.contacto.email || '', ciudad: '', email: S.contacto.email || '' },
       openedWhatsApp: !!S.fueAWhatsApp, evento: evento, paso: pasoLegible(), hp: S.hp || '',
       origen: 'crecer.html', utm: S.utm, pagina: location.href.slice(0, 300),
       semaforo: sem ? sem.color : '', puntaje: sem ? sem.puntos : '',
@@ -919,10 +922,8 @@
     const c = S.contacto;
     const campos = [
       { id: 'nombre', label: 'Tu nombre', auto: 'name', tipo: 'text', max: 80 },
-      { id: 'negocio', label: 'Nombre del negocio', auto: 'organization', tipo: 'text', max: 100 },
-      { id: 'ciudad', label: 'Ciudad', auto: 'address-level2', tipo: 'text', max: 80 },
-      { id: 'whatsapp', label: 'Tu WhatsApp', auto: 'tel', tipo: 'tel', max: 30, modo: 'tel', ayuda: 'Con código de área, sin 0 ni 15. Ej: 11 1234 5678' },
-      { id: 'presencia', label: 'Web o Instagram del negocio', opcional: true, auto: 'off', tipo: 'text', max: 100, placeholder: 'Sitio web o @usuario' }
+      { id: 'email', label: 'Tu mail', auto: 'email', tipo: 'email', max: 120, modo: 'email' },
+      { id: 'whatsapp', label: 'Tu WhatsApp', auto: 'tel', tipo: 'tel', max: 30, modo: 'tel', ayuda: 'Con código de área, sin 0 ni 15. Ej: 11 1234 5678' }
     ];
     const inputs = {};
     const errores = {};
@@ -958,8 +959,8 @@
       Object.keys(inputs).forEach(k => { v[k] = inputs[k].value.trim().replace(/\s+/g, ' '); });
       const malos = {};
       if (v.nombre.length < 2) malos.nombre = 'Poné tu nombre.';
-      if (v.negocio.length < 2) malos.negocio = 'Poné el nombre del negocio.';
-      if (v.ciudad.length < 2) malos.ciudad = '¿En qué ciudad están?';
+      v.email = v.email.replace(/\s/g, '').toLowerCase();
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v.email)) malos.email = 'Revisá el mail.';
       const dig = v.whatsapp.replace(/\D/g, '');
       if (dig.length < 8 || dig.length > 15) malos.whatsapp = 'Revisá el número: código de área + número.';
       Object.keys(inputs).forEach(k => {
@@ -1000,10 +1001,10 @@
   function mensajeWhatsApp() {
     const n = nicho();
     const c = S.contacto;
-    const lineas = ['Hola Nico, soy ' + c.nombre + ' de ' + c.negocio + ' (' + c.ciudad + '). Completé el formulario de ZigoDev:'];
+    const lineas = ['Hola Nico, soy ' + c.nombre + '. Completé el formulario de ZigoDev:'];
     if (S.nicho !== 'otro') lineas.push('• Busca: ' + n.nombre);
     n.preguntas.forEach(p => { if (S.textos[p.id]) lineas.push('• ' + p.corto + ': ' + S.textos[p.id]); });
-    if (c.presencia) lineas.push('• Web / Instagram: ' + c.presencia);
+    if (c.email) lineas.push('• Mail: ' + c.email);
     lineas.push('Ref. ' + S.id);
     return lineas.join('\n');
   }
